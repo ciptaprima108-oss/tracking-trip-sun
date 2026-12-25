@@ -1,9 +1,10 @@
-var C='tracking-trip-sun-my333iyj';
+var C='tracking-trip-sun-my33aprh';
 var B='sun-baca-1'; // pembaca angka DO: berkas besar dan tidak berubah, sekali unduh lalu dari HP
 self.addEventListener('install',function(e){ self.skipWaiting(); e.waitUntil(caches.open(C).then(function(c){ return c.addAll(['./','index.html','manifest.webmanifest','ikon/ikon-192.png','ikon/logo.png']); })); });
 self.addEventListener('activate',function(e){ e.waitUntil(caches.keys().then(function(k){ return Promise.all(k.filter(function(x){ return x!==C&&x!==B; }).map(function(x){ return caches.delete(x); })); }).then(function(){ return self.clients.claim(); })); });
 self.addEventListener('fetch',function(e){ var u=new URL(e.request.url); if(e.request.method!=='GET'||u.origin!==location.origin||/versi\.json$/.test(u.pathname)) return; // penanda versi selalu dari jaringan
   if(/\/baca\/.*\.(onnx|wasm|min\.js)$/.test(u.pathname)){ e.respondWith(caches.open(B).then(function(c){ return c.match(u.pathname).then(function(a){ return a||fetch(e.request).then(function(r){ if(r.ok&&r.status===200) c.put(u.pathname,r.clone()); return r; }); }); })); return; }
+  if(/\/ikon\/.*\.(webp|png)$/.test(u.pathname)){ e.respondWith(caches.open(C).then(function(c){ return c.match(u.pathname).then(function(a){ return a||fetch(e.request).then(function(r){ if(r.ok&&r.status===200) c.put(u.pathname,r.clone()); return r; }); }); })); return; } // ikon: dari simpanan HP dulu, diperbarui tiap versi baru
   e.respondWith(fetch(e.request).then(function(r){ if(r.ok&&r.status===200){ var s=r.clone(); caches.open(C).then(function(c){ c.put(e.request,s); }); } return r; }).catch(function(){ return caches.match(e.request).then(function(r){ return r||caches.match('index.html'); }); })); });
 /* dorongan kosong: isinya diambil dari server dengan alamat dorongan HP ini */
 var SRV='https://script.google.com/macros/s/AKfycbxKY8EPFJeMGHpiWwR7lwMCrh3-Pyym4x5NCurHw_flj6yAxb_2BjnHcv1qOLHP2Z3I/exec';

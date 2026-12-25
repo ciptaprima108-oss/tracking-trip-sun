@@ -135,7 +135,7 @@ function buat(){
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) mulai(); else if(AC) induk.gain.value=0; }); setInterval(function(){ if(!jalan) mulai(); },1500);
 }
 /** Dipanggil Beranda setiap digambar ulang. Kanvasnya satu dan dipindah, jadi geraknya tidak mulai dari awal. */
-window.sunAdegan=function(w){ if(!w) return; if(!node) buat(); w.insertBefore(node,w.firstChild); mulai(); };
+window.sunAdegan=function(w){ if(!w) return; if(!node) buat(); if(w.firstChild!==node) w.insertBefore(node,w.firstChild); mulai(); };
 window.sunAdegan.uji=function(t){ t0=t; };
 window.sunAdegan.status=function(){ return {jalan:jalan,t:t0,batu:P.length,suara:AC&&AC.state,sisa:sisaBunyi,buf:Object.keys(buf),gain:induk&&induk.gain.value,k:keadaan()}; };
 })();
