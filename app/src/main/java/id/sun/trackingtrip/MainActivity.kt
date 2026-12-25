@@ -29,7 +29,7 @@ import android.widget.Toast
 import androidx.core.content.FileProvider
 import java.io.File
 
-/** Pembungkus halaman Tracking Trip SUN. Fitur baru di halaman langsung muncul tanpa ganti APK. */
+/** Pembungkus halaman Aplikasi SUN. Fitur baru di halaman langsung muncul tanpa ganti APK. */
 class MainActivity : Activity() {
     private val alamat = "https://ciptaprima108-oss.github.io/tracking-trip-sun/"
     private val tuan = "ciptaprima108-oss.github.io"
@@ -51,7 +51,7 @@ class MainActivity : Activity() {
             domStorageEnabled = true
             allowFileAccess = false
             textZoom = 100
-            userAgentString = "$userAgentString TripSUN/1.0"
+            userAgentString = "$userAgentString AplikasiSUN/1.1"
         }
         web.addJavascriptInterface(Jembatan(), "AndroidSun")
         web.webViewClient = object : WebViewClient() {
@@ -82,7 +82,7 @@ class MainActivity : Activity() {
         web.setDownloadListener { url, _, _, _, _ ->
             if (!url.startsWith("blob:$alamatAsal")) { keluar(Uri.parse(url)); return@setDownloadListener }
             web.evaluateJavascript("fetch('" + url.replace("'", "") + "').then(function(r){return r.blob()}).then(function(b){var f=new FileReader();" +
-                "f.onload=function(){AndroidSun.simpan(window._namaUnduh||'Tracking-Trip-SUN.pdf',b.type||'application/pdf',String(f.result).split(',')[1])};f.readAsDataURL(b)})", null)
+                "f.onload=function(){AndroidSun.simpan(window._namaUnduh||'Aplikasi-SUN.pdf',b.type||'application/pdf',String(f.result).split(',')[1])};f.readAsDataURL(b)})", null)
         }
         web.loadUrl(alamat)
     }
@@ -148,7 +148,7 @@ class MainActivity : Activity() {
                 if (Build.VERSION.SDK_INT >= 29) {
                     val v = ContentValues().apply {
                         put(MediaStore.Downloads.DISPLAY_NAME, n); put(MediaStore.Downloads.MIME_TYPE, mime)
-                        put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Tracking Trip SUN")
+                        put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Aplikasi SUN")
                     }
                     u = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v)!!
                     contentResolver.openOutputStream(u)!!.use { it.write(b) }

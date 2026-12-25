@@ -28,4 +28,5 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           V=$(sed -n 's/.*versionName = "\(.*\)"/\1/p' app/build.gradle.kts)
-          gh release create "v$V" TrackingTripSUN.apk --target "$GITHUB_SHA" --title "Tracking Trip SUN $V" --notes "Aplikasi Android Tracking Trip SUN." || gh release upload "v$V" TrackingTripSUN.apk --clobber
+          cp TrackingTripSUN.apk AplikasiSUN.apk
+          gh release create "v$V" AplikasiSUN.apk TrackingTripSUN.apk --target "$GITHUB_SHA" --title "Aplikasi SUN $V" --notes "Aplikasi SUN untuk Android." || gh release upload "v$V" AplikasiSUN.apk TrackingTripSUN.apk --clobber
