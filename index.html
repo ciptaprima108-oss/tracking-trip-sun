@@ -583,11 +583,13 @@ html.belumMasuk #masuk{position:fixed;inset:0;z-index:10000;display:grid;place-i
   <label class="smCek"><input type="checkbox" id="mLihat"> Tampilkan sandi</label>
   <p class="smSalah" id="mSalah" role="alert" hidden></p>
   <button class="smB u" id="mTombol" style="width:100%">Masuk</button>
+  <a id="mApk" hidden href="https://github.com/ciptaprima108-oss/tracking-trip-sun/releases/latest/download/TrackingTripSUN.apk" style="display:block;margin-top:14px;padding:12px;text-align:center;font:700 14px/1.4 var(--mono);color:var(--accent)">Unduh aplikasi Android</a>
 </form></div>
 <script>
 (function(){
   function el(i){ return document.getElementById(i); }
   var baru=false;
+  el('mApk').hidden=!/Android/.test(navigator.userAgent)||!!window.AndroidSun;
   el('mLihat').onchange=function(){ var t=this.checked?'text':'password'; ['mSandi','mSandi1','mSandi2'].forEach(function(i){ el(i).type=t; }); };
   function salah(p){ el('mSalah').hidden=!p; el('mSalah').textContent=p||''; }
   el('mForm').onsubmit=function(ev){
