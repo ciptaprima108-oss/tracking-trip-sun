@@ -51,7 +51,7 @@ class MainActivity : Activity() {
             domStorageEnabled = true
             allowFileAccess = false
             textZoom = 100
-            userAgentString = "$userAgentString AplikasiSUN/1.1"
+            userAgentString = "$userAgentString AplikasiSUN/1.4"
         }
         web.addJavascriptInterface(Jembatan(), "AndroidSun")
         web.webViewClient = object : WebViewClient() {
@@ -84,7 +84,7 @@ class MainActivity : Activity() {
             web.evaluateJavascript("fetch('" + url.replace("'", "") + "').then(function(r){return r.blob()}).then(function(b){var f=new FileReader();" +
                 "f.onload=function(){AndroidSun.simpan(window._namaUnduh||'Aplikasi-SUN.pdf',b.type||'application/pdf',String(f.result).split(',')[1])};f.readAsDataURL(b)})", null)
         }
-        web.loadUrl(alamat)
+        web.loadUrl(alamat + tujuan(intent)?.let { "?buka=$it" }.orEmpty())
     }
 
     private val alamatAsal get() = "https://$tuan/"
@@ -138,9 +138,38 @@ class MainActivity : Activity() {
 
     override fun onPause() { super.onPause(); web.onPause() }
     override fun onResume() { super.onResume(); web.onResume() }
+    private fun tujuan(i: Intent?) = i?.getStringExtra("buka")?.takeIf { it in listOf("kas", "nota", "buku") }
+    override fun onNewIntent(i: Intent) {
+        super.onNewIntent(i)
+        tujuan(i)?.let { web.evaluateJavascript("window.sunBuka&&sunBuka('$it')", null) }
+    }
+    override fun onStart() { super.onStart(); terlihat = true }
+    override fun onStop() { terlihat = false; super.onStop() }
+    companion object { @Volatile var terlihat = false }
+
+    /** Jawaban izin dikirim ke halaman: tanda HP ini, atau kosong kalau ditolak. */
+    private fun jawabKabar() { val a = if (Kabar.boleh(this)) Kabar.siapkan(this) else ""; web.evaluateJavascript("window.sunKabar&&sunKabar('$a')", null) }
+    override fun onRequestPermissionsResult(kode: Int, izin: Array<out String>, hasil: IntArray) {
+        super.onRequestPermissionsResult(kode, izin, hasil)
+        if (kode == 9) jawabKabar()
+    }
+
     override fun onDestroy() { web.destroy(); super.onDestroy() }
 
     inner class Jembatan {
+        @JavascriptInterface
+        fun kabarNyala() = runOnUiThread {
+            if (Build.VERSION.SDK_INT >= 33 && !Kabar.boleh(this@MainActivity)) requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 9) else jawabKabar()
+        }
+        @JavascriptInterface
+        fun kabarMulai(server: String, dibaca: String): Boolean { kabarDibaca(dibaca); return Kabar.mulai(applicationContext, server) }
+        @JavascriptInterface
+        fun kabarAktif(): String = if (Kabar.aktif(applicationContext)) Kabar.alamat(applicationContext) else ""
+        @JavascriptInterface
+        fun kabarMati() = Kabar.mati(applicationContext)
+        @JavascriptInterface
+        fun kabarDibaca(id: String) { try { val a = org.json.JSONArray(id); Kabar.lihat(applicationContext, (0 until a.length()).map { a.getString(it) }) } catch (e: org.json.JSONException) { } }
+
         @JavascriptInterface
         fun simpan(nama: String, mime: String, isi: String) {
             val n = nama.replace(Regex("[^A-Za-z0-9._ -]"), "_").take(100)

@@ -9,8 +9,8 @@ android {
         applicationId = "id.sun.trackingtrip"
         minSdk = 24
         targetSdk = 34
-        versionCode = 4
-        versionName = "1.3"
+        versionCode = 5
+        versionName = "1.4"
     }
     // Kunci tanda tangan TETAP (GitHub Secrets). Kalau berganti, HP menolak pembaruan aplikasi.
     signingConfigs {
