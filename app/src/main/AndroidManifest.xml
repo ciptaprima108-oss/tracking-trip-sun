@@ -7,7 +7,7 @@
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
-        android:label="Aplikasi SUN"
+        android:label="PT SUN"
         android:usesCleartextTraffic="false"
         android:theme="@style/Tema">
         <activity

@@ -29,7 +29,7 @@ import android.widget.Toast
 import androidx.core.content.FileProvider
 import java.io.File
 
-/** Pembungkus halaman Aplikasi SUN. Fitur baru di halaman langsung muncul tanpa ganti APK. */
+/** Pembungkus halaman PT SUN. Fitur baru di halaman langsung muncul tanpa ganti APK. */
 class MainActivity : Activity() {
     private val alamat = "https://ciptaprima108-oss.github.io/tracking-trip-sun/"
     private val tuan = "ciptaprima108-oss.github.io"
@@ -150,7 +150,7 @@ class MainActivity : Activity() {
                 if (Build.VERSION.SDK_INT >= 29) {
                     val v = ContentValues().apply {
                         put(MediaStore.Downloads.DISPLAY_NAME, n); put(MediaStore.Downloads.MIME_TYPE, mime)
-                        put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Aplikasi SUN")
+                        put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/PT SUN")
                     }
                     u = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v)!!
                     contentResolver.openOutputStream(u)!!.use { it.write(b) }
