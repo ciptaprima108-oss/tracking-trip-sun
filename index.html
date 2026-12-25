@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" data-app="sun-2.8">
+<html lang="id" data-app="sun-3.0">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0c3f94">
+<meta name="theme-color" content="#0b1430">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -48,7 +48,7 @@ window.RD_API="https://script.google.com/macros/s/AKfycbxKY8EPFJeMGHpiWwR7lwMCrh
 <title>Aplikasi SUN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
 <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -207,7 +207,7 @@ window.RD_API="https://script.google.com/macros/s/AKfycbxKY8EPFJeMGHpiWwR7lwMCrh
   function pasang(t){
     document.documentElement.setAttribute('data-theme',t);
     var meta=document.querySelector('meta[name="theme-color"]');
-    if(meta) meta.setAttribute('content',t==='light'?'#1565c0':'#0d2a55');
+    if(meta) meta.setAttribute('content','#0b1430');
     var b=document.getElementById('btnTema');
     if(b){ b.textContent=t==='light'?'🌙':'☀️'; b.title=t==='light'?'Ganti ke tema gelap':'Ganti ke tema terang'; }
     
@@ -577,7 +577,7 @@ html.belumMasuk #masuk{position:fixed;inset:0;z-index:10000;display:grid;place-i
 html[data-theme].belumMasuk,html.belumMasuk,html[data-theme].belumMasuk body,html.belumMasuk body{background:#071f4d !important;transition:none !important;min-height:100%}
 #masuk input[inputmode=numeric]{font-size:22px;letter-spacing:.3em}
 </style>
-<div id="masuk"><form id="mForm" autocomplete="on">
+<div id="masuk"><svg class="prM" viewBox="0 0 120 200" aria-hidden="true"><defs><linearGradient id="m1g" x1="0" x2="1"><stop offset="0" stop-color="#f2dca6"/><stop offset=".5" stop-color="#c79a4b"/><stop offset="1" stop-color="#6f4f1b"/></linearGradient><pattern id="m1k" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0L6 6M6 0L0 6" stroke="#0f1b3c" stroke-width=".9"/></pattern></defs><g fill="url(#m1g)"><path d="M58.7 14C58 50 55.500 80 51 104H69C64.500 80 62 50 61.300 14Z"/><path d="M49.500 108H57L50.500 142H38.500C43.500 131 47 119 49.500 108ZM70.500 108H63L69.500 142H81.500C76.500 131 73 119 70.500 108Z"/><path d="M36 147H50C46 166 38 184 30.500 198H10C22 184 31 166 36 147ZM84 147H70C74 166 82 184 89.500 198H110C98 184 89 166 84 147Z"/><path d="M59.500 2h1v12h-1zM57.500 12h5v3h-5zM46.500 103.500h27v5h-27zM34 141.500h52v6H34z"/><path d="M41 172C44 156 51 149.500 60 149.500S76 156 79 172L76.500 173C73 159 67.500 152.500 60 152.500S47 159 43.500 173Z"/></g><g fill="url(#m1k)"><path d="M58.7 14C58 50 55.500 80 51 104H69C64.500 80 62 50 61.300 14Z"/><path d="M49.500 108H57L50.500 142H38.500C43.500 131 47 119 49.500 108ZM70.500 108H63L69.500 142H81.500C76.500 131 73 119 70.500 108Z"/><path d="M36 147H50C46 166 38 184 30.500 198H10C22 184 31 166 36 147ZM84 147H70C74 166 82 184 89.500 198H110C98 184 89 166 84 147Z"/></g><circle cx="60" cy="20" r="1.7" style="animation-delay:0s"/><circle cx="59" cy="40" r="1.7" style="animation-delay:0.5833333333333334s"/><circle cx="61.5" cy="58" r="1.7" style="animation-delay:0.25s"/><circle cx="57" cy="76" r="1.7" style="animation-delay:0.8333333333333334s"/><circle cx="63" cy="90" r="1.7" style="animation-delay:0.5s"/><circle cx="52" cy="106" r="1.7" style="animation-delay:0.16666666666666666s"/><circle cx="68" cy="106" r="1.7" style="animation-delay:0.75s"/><circle cx="47" cy="124" r="1.7" style="animation-delay:0.4166666666666667s"/><circle cx="74" cy="128" r="1.7" style="animation-delay:0.08333333333333333s"/><circle cx="38" cy="144" r="1.7" style="animation-delay:0.6666666666666666s"/><circle cx="60" cy="144" r="1.7" style="animation-delay:0.3333333333333333s"/><circle cx="82" cy="144" r="1.7" style="animation-delay:0s"/><circle cx="31" cy="166" r="1.7" style="animation-delay:0.5833333333333334s"/><circle cx="89" cy="166" r="1.7" style="animation-delay:0.25s"/><circle cx="22" cy="186" r="1.7" style="animation-delay:0.8333333333333334s"/><circle cx="98" cy="186" r="1.7" style="animation-delay:0.5s"/><circle cx="56" cy="98" r="1.7" style="animation-delay:0.16666666666666666s"/><circle cx="64" cy="72" r="1.7" style="animation-delay:0.75s"/></svg><form id="mForm" autocomplete="on">
   <div class="kpMerek"><span class="ik i-pin merek"></span><div><h1>Aplikasi SUN</h1><p id="mSub">Masuk dengan username dan PIN</p></div></div>
   <div id="mLama"><label class="smL" for="mUser">Username</label><input class="smI" id="mUser" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
   <label class="smL" for="mSandi">PIN 4 angka <small>(pertama kali: PIN awal)</small></label><input class="smI" id="mSandi" name="password" inputmode="numeric" type="password" autocomplete="current-password" required></div>
@@ -594,7 +594,7 @@ html[data-theme].belumMasuk,html.belumMasuk,html[data-theme].belumMasuk body,htm
   var baru=false;
   el('mApk').hidden=!/Android/.test(navigator.userAgent)||!!window.AndroidSun;
   el('mLihat').onchange=function(){ var t=this.checked?'text':'password'; ['mSandi','mSandi1','mSandi2'].forEach(function(i){ el(i).type=t; }); };
-  function salah(p){ el('mSalah').hidden=!p; el('mSalah').textContent=p||''; }
+  function salah(p){ if(p) bunyi('salah'); el('mSalah').hidden=!p; el('mSalah').textContent=p||''; }
   el('mForm').onsubmit=function(ev){
     ev.preventDefault(); salah('');
     if(baru&&el('mSandi1').value!==el('mSandi2').value){ salah('Kedua PIN baru tidak sama.'); return; }
@@ -620,6 +620,7 @@ html[data-theme].belumMasuk,html.belumMasuk,html[data-theme].belumMasuk body,htm
       <button type="button" id="btnTvGpsJendela" onclick="tvBuka(false)" title="Tampilan yang sama tanpa layar penuh — buat TV yang dibagi beberapa jendela"><span class="ik i-jendela polos"></span>Mode Jendela</button>
       <button type="button" id="btnAnomali" onclick="rpBukaDariKepala('anomali')" title="Unit yang tidak bergerak ≥ 4 / 8 / 12 / 24 jam"><span class="ik i-jam polos"></span>Anomali Berhenti</button>
       </div>
+      <svg class="prM" viewBox="0 0 120 200" aria-hidden="true"><defs><linearGradient id="m2g" x1="0" x2="1"><stop offset="0" stop-color="#f2dca6"/><stop offset=".5" stop-color="#c79a4b"/><stop offset="1" stop-color="#6f4f1b"/></linearGradient><pattern id="m2k" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0L6 6M6 0L0 6" stroke="#0f1b3c" stroke-width=".9"/></pattern></defs><g fill="url(#m2g)"><path d="M58.7 14C58 50 55.500 80 51 104H69C64.500 80 62 50 61.300 14Z"/><path d="M49.500 108H57L50.500 142H38.500C43.500 131 47 119 49.500 108ZM70.500 108H63L69.500 142H81.500C76.500 131 73 119 70.500 108Z"/><path d="M36 147H50C46 166 38 184 30.500 198H10C22 184 31 166 36 147ZM84 147H70C74 166 82 184 89.500 198H110C98 184 89 166 84 147Z"/><path d="M59.500 2h1v12h-1zM57.500 12h5v3h-5zM46.500 103.500h27v5h-27zM34 141.500h52v6H34z"/><path d="M41 172C44 156 51 149.500 60 149.500S76 156 79 172L76.500 173C73 159 67.500 152.500 60 152.500S47 159 43.500 173Z"/></g><g fill="url(#m2k)"><path d="M58.7 14C58 50 55.500 80 51 104H69C64.500 80 62 50 61.300 14Z"/><path d="M49.500 108H57L50.500 142H38.500C43.500 131 47 119 49.500 108ZM70.500 108H63L69.500 142H81.500C76.500 131 73 119 70.500 108Z"/><path d="M36 147H50C46 166 38 184 30.500 198H10C22 184 31 166 36 147ZM84 147H70C74 166 82 184 89.500 198H110C98 184 89 166 84 147Z"/></g><circle cx="60" cy="20" r="1.7" style="animation-delay:0s"/><circle cx="59" cy="40" r="1.7" style="animation-delay:0.5833333333333334s"/><circle cx="61.5" cy="58" r="1.7" style="animation-delay:0.25s"/><circle cx="57" cy="76" r="1.7" style="animation-delay:0.8333333333333334s"/><circle cx="63" cy="90" r="1.7" style="animation-delay:0.5s"/><circle cx="52" cy="106" r="1.7" style="animation-delay:0.16666666666666666s"/><circle cx="68" cy="106" r="1.7" style="animation-delay:0.75s"/><circle cx="47" cy="124" r="1.7" style="animation-delay:0.4166666666666667s"/><circle cx="74" cy="128" r="1.7" style="animation-delay:0.08333333333333333s"/><circle cx="38" cy="144" r="1.7" style="animation-delay:0.6666666666666666s"/><circle cx="60" cy="144" r="1.7" style="animation-delay:0.3333333333333333s"/><circle cx="82" cy="144" r="1.7" style="animation-delay:0s"/><circle cx="31" cy="166" r="1.7" style="animation-delay:0.5833333333333334s"/><circle cx="89" cy="166" r="1.7" style="animation-delay:0.25s"/><circle cx="22" cy="186" r="1.7" style="animation-delay:0.8333333333333334s"/><circle cx="98" cy="186" r="1.7" style="animation-delay:0.5s"/><circle cx="56" cy="98" r="1.7" style="animation-delay:0.16666666666666666s"/><circle cx="64" cy="72" r="1.7" style="animation-delay:0.75s"/></svg>
       <svg class="kpGambar" viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="kA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f8ff"/><stop offset="1" stop-color="#b9d3f5"/></linearGradient><linearGradient id="kB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa9de"/><stop offset="1" stop-color="#3a64a3"/></linearGradient><linearGradient id="kM" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#ffb3a6"/><stop offset=".45" stop-color="#f0443c"/><stop offset="1" stop-color="#9c1414"/></linearGradient><linearGradient id="kK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#e79a12"/></linearGradient><linearGradient id="kC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#59b0ff"/><stop offset="1" stop-color="#1059b4"/></linearGradient></defs><path d="M18 92 118 46l106 40-102 50z" fill="url(#kA)"/><path d="M18 92v9l104 44v-9z" fill="url(#kB)"/><path d="M224 86v9l-102 50v-9z" fill="#2c5490"/><path d="M60 73l104 42M92 58l103 40M60 110 160 62" stroke="#9dbfe9" stroke-width="2" opacity=".75"/><path d="M50 96c26-2 34-18 60-18s30 22 72 8" fill="none" stroke="#2478d4" stroke-width="7" stroke-linecap="round"/><path d="M50 96c26-2 34-18 60-18s30 22 72 8" fill="none" stroke="#fff" stroke-width="1.8" stroke-dasharray="6 6" stroke-linecap="round"/><ellipse cx="182" cy="88" rx="13" ry="5" fill="#0a2a5c" opacity=".35"/><path d="M182 87c-5-13-19-19-19-35a19 19 0 0 1 38 0c0 16-14 22-19 35z" fill="url(#kM)"/><circle cx="182" cy="52" r="8.5" fill="#fff"/><ellipse cx="174" cy="42" rx="6" ry="8" fill="#fff" opacity=".38" transform="rotate(28 174 42)"/><g transform="translate(58 34)"><ellipse cx="35" cy="54" rx="38" ry="6" fill="#0a2a5c" opacity=".3"/><path d="M2 18 40 14l3 25H8z" fill="url(#kK)"/><path d="M2 18 40 14l1 5L3 23z" fill="#fff0bd"/><path d="M12 24l2 14M22 23l2 15M32 22l2 16" stroke="#c27a05" stroke-width="2"/><path d="M45 17h15c3 0 5 1 6 4l5 12v9H45z" fill="url(#kC)"/><path d="M50 21h10c2 0 3 1 3.6 2.4L66 31H50z" fill="#e9f5ff"/><rect x="5" y="39" width="67" height="7" rx="3" fill="#12305e"/><g fill="#1b2433"><circle cx="17" cy="48" r="8"/><circle cx="33" cy="48" r="8"/><circle cx="60" cy="48" r="8"/></g><g fill="#c9d6ea"><circle cx="17" cy="48" r="3.2"/><circle cx="33" cy="48" r="3.2"/><circle cx="60" cy="48" r="3.2"/></g><circle cx="70" cy="37" r="2.2" fill="#fff3b0"/></g></svg>
     </div>
     <button type="button" id="kpAkun" aria-label="Akun saya"></button>
@@ -917,6 +918,87 @@ html[data-theme] .i-keluar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.
 @keyframes apMuncul{from{opacity:0}}html.app .hal,html.app #dash{animation:apMuncul .16s}
 @media(prefers-reduced-motion:reduce){.halNav *,.apM button,.akB s,.akB s::before{transition:none !important}.apG,#sunBox .box,html.app .hal,html.app #dash{animation:none !important}}
 </style>
+<style id="temaParis">
+/* ===== TEMA PARIS (sun-3.0): malam Paris + kuningan, plakat enamel, panel boiserie. Lapisan terakhir: menimpa warna & bentuk di atas, bukan susunannya. ===== */
+:root[data-theme="light"]{--bg:#e4e8ef;--panel:#fdfdfe;--panel2:#f1f3f8;--line:#d5dae5;--txt:#101a33;--muted:#525d75;--gray:#8089a0;--strong:#101a33;--accent:#1f417f;--cyan:#1f417f;--green:#14593f;--amber:#855208;--red:#96203a;--purple:#54407f;--utama:#1b3769;--isi:#1b3769;--tint:#dde5f4;--lembut:#f1f3f8;--cekung:#d9deea;--tebal:#b4bccd;--emas:#a67c33;
+  --bayang:0 1px 0 #fff inset,0 -3px 0 rgba(16,26,51,.09) inset,0 2px 3px rgba(16,26,51,.08),0 18px 30px -16px rgba(16,26,51,.42)}
+:root[data-theme="dark"]{--bg:#080d1a;--panel:#141d33;--panel2:#1a2540;--line:#2b3754;--txt:#f0f3fb;--muted:#a9b4cc;--gray:#74809c;--strong:#fff;--accent:#b7caf2;--cyan:#b7caf2;--green:#6fd0a6;--amber:#efc27a;--red:#ff9db0;--purple:#c5b3f2;--utama:#b7caf2;--isi:#2b4d8f;--tint:#22335a;--lembut:#1a2540;--cekung:#0a1122;--tebal:#04070f;--emas:#cfa75c;
+  --bayang:0 1px 0 rgba(255,255,255,.1) inset,0 -3px 0 rgba(0,0,0,.35) inset,0 18px 30px -14px rgba(0,0,0,.8)}
+:root[data-theme]{--u1:#35589b;--u2:#1b3769;--u3:#0d1c3b;--judul:"Cormorant Garamond","Garamond","Times New Roman",serif;--kuning1:#f2dca6;--kuning2:#c79a4b;--kuning3:#7d5a20;
+  --kpl:radial-gradient(70% 120% at 82% 118%,rgba(226,178,96,.42) 0,rgba(226,178,96,0) 62%),linear-gradient(180deg,#0b1430 0,#152650 62%,#2a3c6e 100%);
+  --pagar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22' fill='none' stroke='%23d9b068' stroke-width='1.3'%3E%3Cpath d='M0 1.200h44M0 20.800h44M22 1v20M0 1v20M44 1v20'/%3E%3Cpath d='M11 11c0-4 -7-5 -7-1s5 3 5 0M11 11c0-4 7-5 7-1s-5 3-5 0M11 11c0 4-7 5-7 1M11 11c0 4 7 5 7 1M33 11c0-4 -7-5 -7-1s5 3 5 0M33 11c0-4 7-5 7-1s-5 3-5 0M33 11c0 4-7 5-7 1M33 11c0 4 7 5 7 1'/%3E%3Ccircle cx='11' cy='11' r='1.300' fill='%23d9b068'/%3E%3Ccircle cx='33' cy='11' r='1.300' fill='%23d9b068'/%3E%3C/svg%3E")}
+/* huruf judul */
+html[data-theme] :is(.apJ,.brJ,.panel h3,.boxHead h3,.hal .smAtas h2,.brSiap .j,.tgK .j,#masuk h1,.akU b){font-family:var(--judul);font-weight:700;letter-spacing:0;font-variant-numeric:lining-nums}
+html[data-theme] :is(.apJ,.brJ,.brSiap .j,.tgK .j,.panel h3){font-size:22px;line-height:1.15}html[data-theme] .gvCharts .panel h3{font-size:20px}html[data-theme] .hal .smAtas h2,html[data-theme] .boxHead h3,html[data-theme] #sbJ{font-family:var(--judul);font-weight:700;font-size:26px;line-height:1.15}html[data-theme] .akU b{font-size:25px}
+html[data-theme] .brSiap .j span{font-family:var(--mono)}html[data-theme] .panel h3 .muted{font-family:var(--mono)}
+/* kepala layar: malam Paris + pagar balkon kuningan */
+html[data-theme] .head{border-radius:0;box-shadow:0 12px 24px -16px rgba(6,12,30,.9)}
+html[data-theme] .head::before{inset:auto 0 0 0;height:22px;border-radius:0;background:var(--pagar) 0 0/44px 22px repeat-x;opacity:.75}
+html[data-theme] body.halRumah .head::before{bottom:44px}html[data-theme].app body.halRumah .head::before{bottom:56px}
+html[data-theme].app body:not(.halRumah) .head::before{height:3px;background:linear-gradient(90deg,var(--kuning3),var(--kuning1) 30%,var(--kuning2) 60%,var(--kuning3));opacity:1}
+html[data-theme] .head h1{font-family:var(--judul);font-weight:700;letter-spacing:0;font-size:30px;text-shadow:0 2px 8px rgba(0,5,25,.5)}html.app[data-theme] body.halRumah .head h1{font-size:36px;line-height:1.05}html.app[data-theme] body:not(.halRumah) .head h1{font-size:25px;line-height:1.2}
+html[data-theme] .head .sub,html[data-theme] .head .upd{color:#e6dcc4}
+html[data-theme] #kpAkun{border:0;background:linear-gradient(180deg,var(--kuning1),var(--kuning2));color:#2a1d05;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 -3px 0 rgba(80,52,8,.35) inset,0 6px 12px -4px rgba(0,5,25,.7)}
+.prM{display:none;position:absolute;z-index:-2;overflow:visible;pointer-events:none}
+body.halRumah .head .prM{display:block;height:150px;right:max(270px,calc(50vw - 330px));bottom:44px}html.app body.halRumah .head .prM{height:112px;right:calc(50vw - 50% + 158px);bottom:56px}
+@media(min-width:760px){html.app body.halRumah .head .prM{height:128px;right:calc(50vw - 50% + 262px)}}
+.prM circle{fill:#fff6d8;opacity:0;animation:prKelip .7s ease-in-out 5 alternate both}@keyframes prKelip{to{opacity:1}}
+html[data-theme] .head .kpGambar{filter:saturate(.8) drop-shadow(0 12px 10px rgba(0,5,25,.5))}html.app body.halRumah .head .kpGambar{bottom:54px}@media(max-width:759px){html.app body.halRumah .head .kpGambar{width:120px;right:calc(50vw - 50% + 56px)}}
+/* boiserie: bingkai kuningan tipis di dalam panel */
+html[data-theme] .panel,html[data-theme] .card,html[data-theme] .box .panel,html[data-theme] .box .card{border-radius:14px;outline:1px solid color-mix(in srgb,var(--emas) 42%,transparent);outline-offset:-6px}
+html[data-theme] .card{padding:17px}html[data-theme] #cards .card::before{display:none}
+html[data-theme] .box{border-radius:18px;background:var(--bg)}
+html[data-theme] .box::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 3px 0 -0px var(--kuning2)}html[data-theme] #sunBox .box{position:relative}
+@media(max-width:700px){html[data-theme] #sunBox .box{border-radius:20px 20px 0 0}}
+/* enamel: ikon dan plakat unit */
+html[data-theme] .ik:not(.polos):not(.merek){--w1:#4569ad;--w2:#1f3f7a;--w3:#0e2047;border-radius:12px;background:linear-gradient(165deg,rgba(255,255,255,.38) 0,rgba(255,255,255,0) 40%),linear-gradient(180deg,var(--w1),var(--w2) 60%,var(--w3));box-shadow:inset 0 0 0 2px var(--w2),inset 0 0 0 3px rgba(242,220,166,.75),0 3px 0 var(--w3),0 9px 12px -5px rgba(10,18,42,.6)}
+html[data-theme] .ik.hijau:not(.polos):not(.merek){--w1:#3c8c6c;--w2:#17614a;--w3:#083326}html[data-theme] .ik.kuning:not(.polos):not(.merek){--w1:#dcb465;--w2:#a87422;--w3:#5e3f0c}html[data-theme] .ik.merah:not(.polos):not(.merek){--w1:#b84a63;--w2:#8a1f38;--w3:#4a0c1b}html[data-theme] .ik.abu:not(.polos):not(.merek){--w1:#8d97ab;--w2:#59647b;--w3:#333c50}html[data-theme] .ik.ungu:not(.polos):not(.merek){--w1:#8571b8;--w2:#543f86;--w3:#2c1f4e}html[data-theme] .ik.toska:not(.polos):not(.merek){--w1:#4b99a1;--w2:#1c6670;--w3:#0a343a}
+html[data-theme] .apM .ik{border-radius:15px;transition:transform .18s cubic-bezier(.2,.9,.3,1.4)}
+.brBar{perspective:700px}.brBar button{--p1:#2f7d60;--p2:#14593f;--p3:#072e20;border-radius:8px;font-size:16px;background:linear-gradient(165deg,rgba(255,255,255,.3) 0,rgba(255,255,255,0) 42%),linear-gradient(180deg,var(--p1),var(--p2));box-shadow:inset 0 0 0 3px var(--p2),inset 0 0 0 4.5px rgba(255,255,255,.72),0 4px 0 var(--p3),0 11px 12px -6px rgba(10,18,42,.55);transition:transform .1s,box-shadow .1s}
+.brBar button.bd{--p1:#b3465f;--p2:#8a1f38;--p3:#470b19;background:linear-gradient(165deg,rgba(255,255,255,.3) 0,rgba(255,255,255,0) 42%),linear-gradient(180deg,var(--p1),var(--p2))}.brBar button.part{--p1:#b98330;--p2:#855208;--p3:#472a02;background:linear-gradient(165deg,rgba(255,255,255,.3) 0,rgba(255,255,255,0) 42%),linear-gradient(180deg,var(--p1),var(--p2))}
+.brBar button:active{transform:translateY(4px);box-shadow:inset 0 0 0 3px var(--p2),inset 0 0 0 4.5px rgba(255,255,255,.72),0 0 0 var(--p3)}
+.brKet i{border-radius:2px;background:#14593f}.brKet i.bd,.brKet i.part{border-radius:2px}.brKet i.bd{background:#8a1f38}.brKet i.part{background:#855208}
+.pkU{border-radius:12px;border-left-color:#14593f}.pkU.bd{border-left-color:#8a1f38}.pkU.part{border-left-color:#a87422}
+/* tombol timbul */
+.smB{border-radius:10px;border:0;box-shadow:0 0 0 1px var(--line),0 1px 0 rgba(255,255,255,.6) inset,0 3px 0 var(--tebal),0 9px 12px -7px rgba(16,26,51,.5);transition:transform .09s,box-shadow .09s}
+.smB.u,.smB.h,.smB.k{--b1:#35589b;--b2:#1b3769;--b3:#0a1836;background:linear-gradient(180deg,var(--b1),var(--b2));box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 0 0 1px var(--b2),0 4px 0 var(--b3),0 12px 14px -7px rgba(10,18,42,.7)}.smB.h{--b1:#2f7d60;--b2:#14593f;--b3:#072e20}.smB.k{--b1:#b98330;--b2:#855208;--b3:#472a02}
+.smB:active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 1px var(--line)}:root[data-theme="dark"] .smB:not(.u,.h,.k){box-shadow:0 0 0 1px var(--line),0 1px 0 rgba(255,255,255,.1) inset,0 3px 0 var(--tebal)}
+.smI{border-radius:10px;box-shadow:inset 0 2px 3px rgba(16,26,51,.07)}.smPil span{border-radius:9px}.smPil input:checked+span,.smMk button[aria-pressed="true"]{background:linear-gradient(180deg,#35589b,#1b3769) !important;border-color:#1b3769 !important;color:#fff !important}.smS{border-radius:6px}
+.doF{border-radius:12px;border-width:1.5px}.fdF{border-radius:12px}.rkF{border-radius:12px}.tgB{height:14px;box-shadow:inset 0 2px 3px rgba(16,26,51,.25)}.tgB i{background:linear-gradient(180deg,var(--kuning1),var(--kuning2) 55%,var(--kuning3))}
+.akU i{background:linear-gradient(180deg,var(--kuning1),var(--kuning2));color:#2a1d05;font-family:var(--judul)}.akB[aria-checked="true"] s{background:#14593f !important}
+:is(.halNav,.brT,.apM) .ang{background:#96203a}
+html.app .halNav.bawah{box-shadow:0 -1px 0 var(--line),0 -3px 0 -1px var(--kuning2),0 -14px 26px rgba(8,14,34,.12)}html[data-theme].app .halNav.bawah button[aria-selected="true"] .ik{background:linear-gradient(180deg,#35589b,#1b3769);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 0 #0a1836}html[data-theme].app .halNav.bawah .ik{border-radius:10px;background:none;box-shadow:none;color:inherit}
+/* layar masuk */
+html.belumMasuk #masuk{isolation:isolate;overflow:hidden auto}#masuk .prM{display:block;height:97vh;left:50%;bottom:0;transform:translateX(-50%);z-index:-1;opacity:.85}#masuk::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:44px;background:var(--pagar) 0 0/88px 44px repeat-x}
+#masuk form{max-width:370px;border-radius:16px;outline:1px solid color-mix(in srgb,var(--emas) 55%,transparent);outline-offset:-7px;padding:30px 26px;animation:prPintu .7s cubic-bezier(.2,.85,.25,1.08) both}#masuk h1{font-size:30px;line-height:1.05}#masuk .ik.merek{border-radius:13px;background:linear-gradient(180deg,var(--kuning1),var(--kuning2));color:#2a1d05;box-shadow:0 1px 0 #fff inset,0 3px 0 var(--kuning3)}
+/* gerak: halaman dan kotak dibuka seperti daun pintu */
+@keyframes prPintu{from{opacity:0;transform:perspective(1100px) rotateX(-16deg) translateY(46px) scale(.95)}}
+@keyframes prHal{from{opacity:0;transform:translateY(22px) scale(.985)}}
+html[data-theme] .overlay.show>.box{animation:prPintu .42s cubic-bezier(.2,.85,.25,1.08);transform-origin:50% 0}html[data-theme] .overlay{background:rgba(6,10,26,.64)}html[data-theme] .overlay.show{animation:apMuncul .2s}
+html.app .hal,html.app #dash{animation:prHal .34s cubic-bezier(.2,.8,.3,1);transform-origin:50% 0}
+/* pop up berhasil: kokarde biru, putih, merah */
+html[data-theme] .toast{left:50%;right:auto;bottom:auto !important;top:calc(18px + env(safe-area-inset-top));transform:translateX(-50%);width:max-content;max-width:min(92vw,440px);min-height:64px;padding:21px 26px 21px 78px;border-radius:14px;background:#101d3f;color:#fff;font:700 15px/1.45 var(--mono);text-align:left;outline:1px solid rgba(217,176,104,.6);outline-offset:-6px;box-shadow:0 4px 0 #050a1b,0 26px 44px -14px rgba(0,5,25,.8);animation:prPop .5s cubic-bezier(.2,.9,.3,1.35)}
+html[data-theme] .toast::before{content:"";position:absolute;left:20px;top:50%;width:42px;height:42px;margin-top:-21px;border-radius:50%;background:radial-gradient(circle at 36% 28%,rgba(255,255,255,.55),transparent 34%),radial-gradient(circle,#24479a 0 31%,#fff 33% 62%,#c22b45 64%);box-shadow:0 3px 0 #5c1020,0 7px 10px -3px rgba(0,0,0,.6);animation:prKoin .8s cubic-bezier(.2,.8,.3,1)}
+@keyframes prPop{from{opacity:0;transform:translateX(-50%) perspective(700px) rotateX(-60deg) translateY(-40px)}}@keyframes prKoin{from{transform:perspective(300px) rotateY(540deg) scale(.4)}}
+@media(hover:hover) and (pointer:fine){.apM button:hover .ik{transform:perspective(400px) rotateX(16deg) rotateY(-14deg) translateY(-5px)}.brBar button:hover{transform:translateY(-3px)}.hal .card{transition:transform .2s;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}}
+@media(prefers-reduced-motion:reduce){.prM circle{animation:none;opacity:.8}html[data-theme] :is(.toast,.toast::before,.overlay.show>.box,.overlay.show),#masuk form,html.app .hal,html.app #dash{animation:none !important}.apM .ik,.brBar button,.hal .card{transition:none !important;transform:none !important}}
+</style>
+<script>
+/* ===== SUARA: dibuat langsung di HP (Web Audio), tanpa file. Dimatikan dari Akun > Suara. ===== */
+(function(){
+  var C=null, akhir=0; window.sunSuaraNyala=function(v){ try{ if(v!=null) localStorage.setItem('sunSuara',v?'1':'0'); return localStorage.getItem('sunSuara')!=='0'; }catch(e){ return true; } };
+  function nada(f,mulai,lama,keras,jenis,geser){ var t=C.currentTime+mulai, o=C.createOscillator(), g=C.createGain(); o.type=jenis||'sine'; o.frequency.setValueAtTime(f,t); if(geser) o.frequency.exponentialRampToValueAtTime(geser,t+lama); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(keras,t+.008); g.gain.exponentialRampToValueAtTime(.0001,t+lama); o.connect(g); g.connect(C.destination); o.start(t); o.stop(t+lama+.03); }
+  /* musette: dua lidah akordeon yang sedikit beda nada */
+  function akordeon(f,mulai,lama,keras){ nada(f,mulai,lama,keras,'triangle'); nada(f*1.006,mulai,lama,keras*.8,'triangle'); nada(f*2,mulai,lama*.8,keras*.22,'sine'); }
+  var B={ klik:function(){ nada(1650,0,.05,.035,'sine',1150); }, pindah:function(){ nada(880,0,.09,.035); nada(1318,.05,.13,.03); }, buka:function(){ nada(587,0,.16,.03); nada(880,.05,.2,.032); nada(1175,.1,.26,.026); }, tutup:function(){ nada(880,0,.1,.026); nada(587,.06,.16,.026); },
+    sukses:function(){ [523,659,784,1047].forEach(function(f,i){ akordeon(f,i*.09,i===3?.55:.17,.045); }); }, salah:function(){ akordeon(233,0,.18,.05); akordeon(196,.15,.32,.05); } };
+  window.bunyi=function(j){ if(!B[j]||!window.sunSuaraNyala()||document.hidden) return; var A=window.AudioContext||window.webkitAudioContext; if(!A) return; try{ if(!C) C=new A(); if(C.state!=='running') C.resume(); if(j==='klik'&&Date.now()-akhir<90) return; akhir=Date.now(); B[j](); }catch(e){} };
+  document.addEventListener('click',function(ev){ if(!ev.isTrusted) return; var b=ev.target.closest('button,a,summary,.smPil label,[role="switch"]'); if(!b||b.disabled||document.body.classList.contains('tvMode')) return; if(b.id==='sbX') return; window.bunyi(b.getAttribute('role')==='tab'||b.id==='kpBalik'?'pindah':'klik'); },true);
+  /* kartu ringkasan miring mengikuti kursor (laptop saja) */
+  if(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){ var k0=null, lepas=function(){ if(k0){ k0.style.removeProperty('--rx'); k0.style.removeProperty('--ry'); k0=null; } };
+    document.addEventListener('pointermove',function(ev){ var k=ev.target.closest&&ev.target.closest('.hal .card'); if(k!==k0) lepas(); if(!k) return; k0=k; var r=k.getBoundingClientRect(); k.style.setProperty('--ry',((ev.clientX-r.left)/r.width-.5)*9+'deg'); k.style.setProperty('--rx',(.5-(ev.clientY-r.top)/r.height)*9+'deg'); },{passive:true}); }
+})();
+</script>
 <div id="hal_rumah" class="hal" role="tabpanel" aria-label="Beranda"></div>
 <div id="hal_pos" class="hal" role="tabpanel" aria-label="Pos Kontrol"></div>
 <div id="hal_uj" class="hal" role="tabpanel" aria-label="Uang Jalan"></div>
@@ -955,15 +1037,15 @@ html[data-theme] .i-keluar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.
   /* ---- jendela isian: satu untuk semua form */
   var kotak=document.createElement('div'); kotak.className='overlay'; kotak.id='sunBox'; kotak.innerHTML='<div class="box" role="dialog" aria-modal="true" aria-labelledby="sbJ"><div class="boxHead"><h3 id="sbJ"></h3><button type="button" class="close" id="sbX">Tutup</button></div><div id="sbI"></div></div>';
   var isian=false;
-  function tutup(){ papanTutup(); kotak.classList.remove('show'); document.body.style.overflow=''; isian=false; }
-  function buka(j,isi){ papanTutup(); el('sbJ').textContent=j; el('sbI').innerHTML=isi; kotak.classList.add('show'); kotak.scrollTop=0; document.body.style.overflow='hidden'; isian=false; el('sbI').oninput=function(){ isian=true; }; }
+  function tutup(){ if(kotak.classList.contains('show')) bunyi('tutup'); papanTutup(); kotak.classList.remove('show'); document.body.style.overflow=''; isian=false; }
+  function buka(j,isi){ if(!kotak.classList.contains('show')) bunyi('buka'); papanTutup(); el('sbJ').textContent=j; el('sbI').innerHTML=isi; kotak.classList.add('show'); kotak.scrollTop=0; document.body.style.overflow='hidden'; isian=false; el('sbI').oninput=function(){ isian=true; }; }
   /* form: kirim(data) -> Promise. Isian tidak hilang kalau server gagal. */
   function form(j,isi,tombol,kirim,sesudah){
     buka(j,'<form id="sbF">'+isi+'<p class="smSalah" id="sbS" role="alert" hidden></p><div class="smBr"><button class="smB '+(tombol[1]||'u')+'" id="sbK">'+tombol[0]+'</button></div></form>');
     var c=cid(), yakin=false;
     el('sbF').onsubmit=function(ev){ ev.preventDefault(); var b=el('sbK'), s=el('sbS'); s.hidden=true;
       var d={cid:c}; new FormData(this).forEach(function(v,k){ if(k==='kerusakan'){ (d[k]=d[k]||[]).push(v); } else if(typeof v==='string') d[k]=v; }); if(d.nominal!=null) d.nominal=Number(String(d.nominal).replace(/\D/g,'')); if(yakin) d.yakin=true;
-      var g=function(x){ b.disabled=false; b.textContent=tombol[0]; s.hidden=false; s.textContent=x.message; };
+      var g=function(x){ b.disabled=false; b.textContent=tombol[0]; bunyi('salah'); s.hidden=false; s.textContent=x.message; };
       b.disabled=true; b.textContent='Menyimpan…';
       Promise.resolve(foto?foto:null).then(function(f){ if(f) d.foto=f; return kirim(d); }).then(function(r){ if(r&&r.perluYakin){ yakin=true; g({message:r.pesan}); b.textContent='Ya, tetap simpan'; return; } tutup(); toast((typeof sesudah==='function'?sesudah(r||{}):sesudah)||'Tersimpan.'); }).catch(g);
     };
@@ -998,10 +1080,11 @@ html[data-theme] .i-keluar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.
   function tutupPasang(){ try{ return tutupPasang.ya||localStorage.getItem('sunPasang'); }catch(x){ return tutupPasang.ya; } }
   function gantiPin(){ form('Ganti PIN','<label class="smL" for="gs1">PIN sekarang</label><input class="smI" id="gs1" name="lama" inputmode="numeric" type="password" autocomplete="current-password" required><label class="smL" for="gs2">PIN baru <small>(4 angka)</small></label><input class="smI" id="gs2" name="baru" inputmode="numeric" type="password" autocomplete="new-password" maxlength="4" pattern="[0-9]{4}" required>',['Simpan PIN'],function(d){ return srv('gantiSandi',d.lama,d.baru); },'PIN sudah diganti. HP lain yang memakai akunmu harus masuk ulang.'); }
   function akun(){
-    var gelap=window.temaSekarang()==='dark', b=function(id,ik,t,x){ return '<button type="button" class="akB'+(id==='akKeluar'?' m':'')+'" id="'+id+'"'+(x?' role="switch" aria-checked="'+gelap+'"':'')+'><span class="ik '+ik+'"></span><span>'+t+'</span>'+(x||'')+'</button>'; };
-    buka('Akun','<div class="akU"><i>'+e(SAYA.nama.charAt(0).toUpperCase())+'</i><div><b>'+e(SAYA.nama)+'</b><span>'+e(SAYA.peran)+'</span></div></div>'+(lihat('user')?b('akUser','i-daftar','Kelola User'):'')+b('akTema','i-bulan ungu','Tampilan gelap','<s></s>')+b('akPin','i-kunci','Ganti PIN')+b('akKeluar','i-keluar merah','Keluar'));
+    var gelap=window.temaSekarang()==='dark', b=function(id,ik,t,x){ return '<button type="button" class="akB'+(id==='akKeluar'?' m':'')+'" id="'+id+'"'+(x?' role="switch" aria-checked="'+(id==='akSuara'?window.sunSuaraNyala():gelap)+'"':'')+'><span class="ik '+ik+'"></span><span>'+t+'</span>'+(x||'')+'</button>'; };
+    buka('Akun','<div class="akU"><i>'+e(SAYA.nama.charAt(0).toUpperCase())+'</i><div><b>'+e(SAYA.nama)+'</b><span>'+e(SAYA.peran)+'</span></div></div>'+(lihat('user')?b('akUser','i-daftar','Kelola User'):'')+b('akTema','i-bulan ungu','Tampilan gelap','<s></s>')+b('akSuara','i-tv toska','Suara tombol dan notifikasi','<s></s>')+b('akPin','i-kunci','Ganti PIN')+b('akKeluar','i-keluar merah','Keluar'));
     if(el('akUser')) el('akUser').onclick=function(){ tutup(); window.halBuka('user'); };
     el('akTema').onclick=function(){ window.gantiTema(); this.setAttribute('aria-checked',window.temaSekarang()==='dark'); };
+    el('akSuara').onclick=function(){ var v=!window.sunSuaraNyala(); window.sunSuaraNyala(v); this.setAttribute('aria-checked',v); if(v) bunyi('sukses'); };
     el('akPin').onclick=gantiPin; el('akKeluar').onclick=function(){ this.disabled=true; this.children[1].textContent='Keluar…'; var s=function(){ window.sunLupa(); location.reload(); }; srv('keluar').then(s,s); };
   }
   function pasangNav(){
@@ -4038,7 +4121,7 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) Ob
 <script>
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function fmt(n,d){n=Number(n)||0;return n.toLocaleString('id-ID',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
-function toast(p){var t=document.getElementById('toast');t.textContent=p;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},3500);}
+function toast(p){var t=document.getElementById('toast');t.style.display='none';void t.offsetWidth;window.bunyi&&bunyi(/gagal|tidak bisa|belum/i.test(p)?'salah':'sukses');t.textContent=p;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},3500);}
 if(window.sunMulai) window.sunMulai(); /* langsung jalan, tidak menunggu pustaka peta selesai diunduh */
 function ada(v,teks){ return v==null?'<span class="muted">tidak tersedia</span>':teks; }
 function speedDariJarak(x){ if(x.menitJalan==null||x.jarak==null) return null; var m=Number(x.menitJalan)||0,j=Number(x.jarak)||0;return m>0?Math.round((j/(m/60))*10)/10:0;}
