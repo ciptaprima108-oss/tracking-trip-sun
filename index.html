@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-app="sun-2.1">
+<html lang="id" data-app="sun-2.2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -778,6 +778,7 @@ body.halLain #isi,body.halLain #loading,body.halLain .kpTombol,body.halLain .hea
 .pkU{display:block;width:100%;padding:14px 16px;border:0;border-radius:20px;background:var(--pelat);box-shadow:var(--bayang);color:var(--txt);font:600 13.5px/1.5 var(--mono);text-align:left;cursor:pointer;border-left:6px solid #128446}
 .pkU.bd{border-left-color:#c9302c}.pkU.part{border-left-color:#d98a08}.pkU:disabled{cursor:default;color:var(--txt)}
 .pkU b{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:16px;font-weight:800}.pkU span.d{display:block;color:var(--muted)}
+.pkU .d.pd{color:var(--amber);font-weight:700}.smB.k{background:#a86200;border-color:#a86200;color:#fff}.smLain{margin-top:16px;border-top:1px solid var(--line)}.smLain summary{min-height:48px;display:flex;align-items:center;font:700 14px var(--mono);color:var(--utama);cursor:pointer}.smMk{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.smMk button{min-height:42px;padding:0 14px;border:1.5px solid var(--line);border-radius:13px;background:var(--panel);color:var(--txt);font:700 13.5px var(--mono);cursor:pointer}
 .pkU:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .smS{display:inline-block;padding:3px 10px;border-radius:99px;font:800 12px/1.5 var(--mono);white-space:nowrap;background:rgba(22,163,74,.15);color:var(--green)}
 .smS.bd{background:rgba(201,48,44,.15);color:var(--red)}.smS.part{background:rgba(217,138,8,.17);color:var(--amber)}.smS.biru{background:var(--tint);color:var(--utama)}.smS.abu{background:var(--panel2);color:var(--muted)}
@@ -984,7 +985,8 @@ html[data-theme] .i-keluar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.
 
   /* ---- status BD dipakai GPS & Dashboard */
   function bd(u){ return D.pos?D.pos.tiket.filter(function(t){ return t.buka&&t.unit===u; })[0]:null; }
-  var ST={MENUNGGU:['BD, menunggu','bd'],DIKERJAKAN:['BD, dikerjakan','bd'],'TUNGGU PART':['BD, tunggu part','part'],SELESAI:['Selesai','']};
+  var ST={MENUNGGU:['BD, menunggu','bd'],DIKERJAKAN:['BD, dikerjakan','bd'],'TUNGGU PART':['BD, pending','part'],PENDING:['BD, pending','part'],SELESAI:['Selesai','']};
+  function pend(t){ return t.status==='PENDING'||t.status==='TUNGGU PART'; }
   function cap(t){ return '<span class="smS '+ST[t.status][1]+'">'+ST[t.status][0]+'</span>'; }
   window.sunBdTag=function(u){ var t=bd(u); return t?' <span class="smS bd" title="'+e(t.kerusakan)+'">BD</span>':''; };
   /* jam BD satu unit di satu bulan (dipotong di batas bulan) */
@@ -1010,7 +1012,7 @@ html[data-theme] .i-keluar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.
     var a=bisa('kasPutus')?st('DIAJUKAN'):[], b=bisa('kasProses')?st('DISETUJUI'):[], jl=function(x){ return rp(x.reduce(function(s,k){return s+k.nominal;},0)); };
     if(a.length) kerja.push(['kas','i-dompet kuning',a.length+' kasbon menunggu persetujuan',jl(a)]);
     if(b.length) kerja.push(['kas','i-dompet',b.length+' kasbon siap diproses',jl(b)]);
-    buk.forEach(function(t){ kerja.push(['t:'+t.id,'i-alat '+(t.status==='TUNGGU PART'?'kuning':'merah'),t.unit+' '+ST[t.status][0],t.kerusakan+', sudah '+lama(Date.now()-ms(t.rusak))]); });
+    buk.forEach(function(t){ kerja.push(['t:'+t.id,'i-alat '+(pend(t)?'kuning':'merah'),t.unit+' '+ST[t.status][0],(pend(t)&&t.pending?t.pending:t.kerusakan)+', sudah '+lama(Date.now()-ms(t.rusak))]); });
     var S={}, G=D.gps, dl=D.dash, bl=dl&&dl.bulan[dl.bulan.length-1];
     S.gps=G?(G.list||[]).filter(function(x){return x.status==='ONLINE';}).length+' dari '+(G.list||[]).length+' unit online':muat_('gps');
     S.dash=dl?(bl?bl.unit.reduce(function(s,u){return s+u.hari.reduce(function(x,y){return x+y;},0);},0)+' rit di '+bl.label:'Belum ada data ritase'):muat_('dash');
@@ -1019,7 +1021,7 @@ html[data-theme] .i-keluar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.
     S.kas=K?(st('DIAJUKAN').length+st('DISETUJUI').length?(st('DIAJUKAN').length+st('DISETUJUI').length)+' ajuan berjalan':'Tidak ada yang menunggu'):muat_('kas'); S.user='Atur akun dan reset PIN';
     var W={gps:'',dash:'ungu',pos:'merah',uj:'hijau',kas:'kuning',user:'abu',akun:'abu'}, A={pos:buk.length,kas:a.length+b.length}, menu=SAYA.halaman.slice(1); if(!lihat('user')) menu=menu.concat('akun');
     var nm=function(h){ return h==='gps'?'GPS Tracker':h==='user'?'Kelola User':h==='akun'?'Akun':HAL[h][0]; }, ring=[['gps','GPS'],['dash','Ritase'],['uj','Uang jalan'],['kas','Kasbon']].filter(function(r){ return lihat(r[0]); });
-    w.innerHTML='<div class="apK"><div><section class="panel brSiap"><div class="j">Kesiapan unit <span>'+(P?(P.unit.length-buk.length)+' dari '+P.unit.length+' ready':GAGAL.pos?'Belum bisa dimuat':'')+'</span></div><div class="brBar">'+(P?P.unit.map(function(u){ var t=bd(u); return '<button type="button" data-b="u:'+e(u)+'" class="'+(t?ST[t.status][1]:'')+'" aria-label="'+e(u)+(t?', BD, '+e(t.kerusakan):', ready')+'">'+e(u.replace(/^\D+/,'')||u)+'</button>'; }).join(''):GAGAL.pos?'':new Array(11).join('<i class="apG"></i>'))+'</div>'+(P?'<div class="brKet"><span><i></i>Ready</span><span><i class="bd"></i>BD</span><span><i class="part"></i>Tunggu part</span></div>':'')+'</section>'+
+    w.innerHTML='<div class="apK"><div><section class="panel brSiap"><div class="j">Kesiapan unit <span>'+(P?(P.unit.length-buk.length)+' dari '+P.unit.length+' ready':GAGAL.pos?'Belum bisa dimuat':'')+'</span></div><div class="brBar">'+(P?P.unit.map(function(u){ var t=bd(u); return '<button type="button" data-b="u:'+e(u)+'" class="'+(t?ST[t.status][1]:'')+'" aria-label="'+e(u)+(t?', BD, '+e(t.kerusakan):', ready')+'">'+e(u.replace(/^\D+/,'')||u)+'</button>'; }).join(''):GAGAL.pos?'':new Array(11).join('<i class="apG"></i>'))+'</div>'+(P?'<div class="brKet"><span><i></i>Ready</span><span><i class="bd"></i>BD</span><span><i class="part"></i>Pending</span></div>':'')+'</section>'+
       '<section class="panel" aria-label="Menu"><div class="apM" style="--k:'+(menu.length%3?4:3)+'">'+menu.map(function(h){ return '<button type="button" data-b="'+h+'"><span class="ik '+(h==='akun'?'i-orang':HAL[h][1])+' '+W[h]+'"></span>'+(A[h]?'<span class="ang">'+A[h]+'</span>':'')+nm(h)+'</button>'; }).join('')+'</div></section></div><div>'+
       '<section class="panel"><h2 class="apJ">Perlu perhatian</h2>'+(kerja.length?kerja.map(function(k){ return '<button type="button" class="brP" data-b="'+e(k[0])+'"><span class="ik '+k[1]+'"></span><span><b>'+e(k[2])+'</b><small>'+e(k[3])+'</small></span></button>'; }).join(''):P&&(K||!lihat('kas'))?'<p class="apBeres">Semua unit ready dan tidak ada kasbon yang menunggumu.</p>':GAGAL.pos||GAGAL.kas?'<p class="apBeres">Belum bisa dimuat. Cek sinyal, lalu buka lagi Beranda.</p>':'<div class="apT" style="min-height:0"><span class="apG"></span><span class="apG"></span></div>')+'</section>'+
       '<section class="panel"><h2 class="apJ">Ringkasan</h2>'+ring.map(function(r){ return '<button type="button" class="apR" data-b="'+r[0]+'">'+r[1]+'<b>'+e(S[r[0]])+'</b></button>'; }).join('')+'</section>'+
@@ -1031,41 +1033,85 @@ html[data-theme] .i-keluar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.
   };
   GB.pos=function(){
     var P=D.pos, w=el('hal_pos'), buk=P.tiket.filter(function(t){return t.buka;}), sel=P.tiket.filter(function(t){return !t.buka;}), bl=P.kini.slice(0,7), o=bdBulan(bl), tot=Object.keys(o).reduce(function(s,k){return s+o[k].ms;},0), lp=bisa('posLapor');
-    w.innerHTML='<div class="cards">'+kartu('i-truk','hijau','Unit ready',P.unit.length-buk.length,'/ '+P.unit.length+' unit')+kartu('i-alat','merah','Unit BD',buk.length,'unit')+kartu('i-jam','kuning','Tunggu part',buk.filter(function(t){return t.status==='TUNGGU PART';}).length,'unit')+kartu('i-batang','','Total BD bulan ini',n(Math.round(tot/3600000)),'jam','semua unit dijumlah')+'</div>'+
-      '<div class="smAtas"><h2>Status unit</h2><div class="r">'+(lp?'<button type="button" class="smB u" id="pkBaru">Lapor unit rusak</button>':'')+'</div></div>'+
-      (lp?'<p class="cat">Tekan unit yang ready untuk melapor, tekan unit BD untuk mengisi mekanik, progres, atau menyelesaikan.</p>':'<p class="cat">Laporan diisi Foreman atau Manager. Tekan unit BD untuk melihat rinciannya.</p>')+
-      '<div class="pkUnit">'+P.unit.map(function(u){ var t=bd(u); return '<button type="button" class="pkU '+(t?ST[t.status][1]:'')+'" data-u="'+e(u)+'"'+(!t&&!lp?' disabled':'')+'><b>'+e(u)+(t?cap(t):'<span class="smS">Ready</span>')+'</b>'+(t?'<span class="d">'+e(t.kerusakan)+'</span>'+lama(Date.now()-ms(t.rusak))+(t.mekanik?'<span class="d">Mekanik: '+e(t.mekanik)+'</span>':''):'')+'</button>'; }).join('')+'</div>'+
+    w.innerHTML='<div class="cards">'+kartu('i-truk','hijau','Unit ready',P.unit.length-buk.length,'/ '+P.unit.length+' unit')+kartu('i-alat','merah','Unit BD',buk.length,'unit')+kartu('i-jam','kuning','Pending',buk.filter(pend).length,'unit')+kartu('i-batang','','Total BD bulan ini',n(Math.round(tot/3600000)),'jam','semua unit dijumlah')+'</div>'+
+      '<div class="smAtas"><h2>Status unit</h2><div class="r"><button type="button" class="smB" id="pkPdf">Export PDF</button>'+(lp?'<button type="button" class="smB u" id="pkBaru">Lapor unit rusak</button>':'')+'</div></div>'+
+      (lp?'<p class="cat">Tekan unit yang ready untuk melapor, tekan unit BD untuk menandai Selesai atau Pending.</p>':'<p class="cat">Laporan diisi Foreman atau Manager. Tekan unit BD untuk melihat rinciannya.</p>')+
+      '<div class="pkUnit">'+P.unit.map(function(u){ var t=bd(u); return '<button type="button" class="pkU '+(t?ST[t.status][1]:'')+'" data-u="'+e(u)+'"'+(!t&&!lp?' disabled':'')+'><b>'+e(u)+(t?cap(t):'<span class="smS">Ready</span>')+'</b>'+(t?'<span class="d">'+e(t.kerusakan)+'</span>'+lama(Date.now()-ms(t.rusak))+(t.mekanik?'<span class="d">Mekanik: '+e(t.mekanik)+'</span>':'')+(pend(t)&&t.pending?'<span class="d pd">'+e(t.pending)+'</span>':''):'')+'</button>'; }).join('')+'</div>'+
       '<div class="panel"><h3><span class="ik i-daftar"></span>Riwayat selesai</h3>'+(sel.length?'<div class="scroll"><table class="smTb"><thead><tr><th>Unit</th><th>Kerusakan</th><th>Rusak</th><th>Selesai</th><th>Lama BD</th><th>Mekanik</th><th></th></tr></thead><tbody>'+sel.slice(0,60).map(function(t){ return '<tr><td><b>'+e(t.unit)+'</b></td><td class="lipat">'+e(t.kerusakan)+'</td><td>'+wkt(t.rusak)+'</td><td>'+wkt(t.selesai)+'</td><td>'+lama(ms(t.selesai)-ms(t.rusak))+'</td><td>'+e(t.mekanik)+'</td><td><button type="button" class="close" data-t="'+t.id+'">Rincian</button></td></tr>'; }).join('')+'</tbody></table></div>':'<p class="cat">Belum ada. Riwayat mulai terkumpul dari laporan pertama.</p>')+'</div>';
-    if(lp) el('pkBaru').onclick=function(){ lapor(''); };
+    el('pkPdf').onclick=eksporPos; if(lp) el('pkBaru').onclick=function(){ lapor(''); };
     w.onclick=function(ev){ var u=ev.target.closest('[data-u]'), t=ev.target.closest('[data-t]'); if(u&&!u.disabled){ var x=bd(u.getAttribute('data-u')); x?rincian(x):lapor(u.getAttribute('data-u')); } if(t) rincian(P.tiket.filter(function(k){return k.id===t.getAttribute('data-t');})[0]); };
   };
   function lapor(u){
     var P=D.pos, bebas=P.unit.filter(function(x){ return !bd(x); });
     form('Lapor unit rusak','<label class="smL" for="lp1">Unit</label><select class="smI" id="lp1" name="unit" required>'+opsi(bebas,u,'Pilih unit')+'</select>'+
-      '<label class="smL" for="lp2">Jenis</label><select class="smI" id="lp2" name="jenis">'+opsi(P.jenis,P.jenis[0])+'</select>'+
       '<div class="smL" id="lpK">Kerusakan <small>(boleh lebih dari satu)</small></div><div class="smPil" role="group" aria-labelledby="lpK">'+P.kerusakan.map(function(k){ return '<label><input type="checkbox" name="kerusakan" value="'+e(k)+'"><span>'+e(k)+'</span></label>'; }).join('')+'</div>'+
-      '<label class="smL" for="lp3">Keterangan</label><textarea class="smI" id="lp3" name="ket" maxlength="500" placeholder="Contoh: rem belakang kiri blong"></textarea>'+
+      inMek('Mekanik yang mengerjakan','')+
+      '<label class="smL" for="lp3">Keterangan <small>(boleh kosong)</small></label><textarea class="smI" id="lp3" name="ket" maxlength="500" placeholder="Contoh: rem belakang kiri blong"></textarea>'+inFoto('Foto kerusakan')+
+      '<details class="smLain"><summary>Jam, lokasi, driver, jenis (boleh dilewati)</summary><label class="smL" for="lp6" style="margin-top:0">Jam rusak (WIB)</label><input class="smI" id="lp6" name="jam" type="datetime-local" value="'+wib()+'">'+
       '<label class="smL" for="lp4">Lokasi unit</label><input class="smI" id="lp4" name="lokasi" maxlength="100" placeholder="Contoh: pool, atau KM 45">'+
       '<label class="smL" for="lp5">Driver</label><input class="smI" id="lp5" name="driver" maxlength="60">'+
-      '<label class="smL" for="lp6">Jam rusak (WIB)</label><input class="smI" id="lp6" name="jam" type="datetime-local" max="'+wib()+'" value="'+wib()+'" required>'+
-      '<label class="smL" for="lp7">Mekanik <small>(kalau sudah ada)</small></label><input class="smI" id="lp7" name="mekanik" maxlength="100">'+inFoto('Foto kerusakan'),
-      ['Simpan laporan BD'],function(d){ return srv('posLapor',d).then(segar('pos')); },'Laporan tersimpan, unit jadi BD.');
+      '<label class="smL" for="lp2">Jenis</label><select class="smI" id="lp2" name="jenis">'+opsi(P.jenis,P.jenis[0])+'</select></details>',
+      ['Simpan laporan BD'],function(d){ return srv('posLapor',d).then(segar('pos')); },'Laporan tersimpan, unit jadi BD.'); pasMek();
   }
+  /* mekanik: diketik sekali, berikutnya tinggal pilih dari nama yang pernah dipakai */
+  function inMek(l,v){ var a=[]; D.pos.tiket.forEach(function(t){ if(t.mekanik&&a.indexOf(t.mekanik)<0) a.push(t.mekanik); }); return '<label class="smL" for="mkI">'+l+'</label><input class="smI" id="mkI" name="mekanik" maxlength="100" autocomplete="off" required value="'+e(v)+'">'+(a.length?'<div class="smMk" role="group" aria-label="Mekanik yang pernah dipakai">'+a.slice(0,8).map(function(m){ return '<button type="button" data-m="'+e(m)+'">'+e(m)+'</button>'; }).join('')+'</div>':''); }
+  function pasMek(){ var w=document.querySelector('#sbI .smMk'); if(w) w.onclick=function(ev){ var b=ev.target.closest('[data-m]'); if(b){ el('mkI').value=b.getAttribute('data-m'); isian=true; } }; }
   function rincian(t){
     var ub=t.buka&&bisa('posUpdate'), br=function(a,b){ return b?'<dt>'+a+'</dt><dd>'+e(b)+'</dd>':''; };
-    buka(t.unit,'<p style="margin:6px 0 12px">'+cap(t)+' <span class="muted">'+t.id+'</span></p><dl class="smRi">'+br('Kerusakan',t.kerusakan)+br('Jenis',t.jenis)+br('Keterangan',t.ket)+br('Lokasi',t.lokasi)+br('Driver',t.driver)+br('Jam rusak',wkt(t.rusak))+br('Dilaporkan',t.oleh+', '+wkt(t.lapor))+br('Mekanik',t.mekanik)+br('Mulai dikerjakan',t.mulai&&wkt(t.mulai))+br('Target selesai',t.target&&wkt(t.target))+br('Selesai',t.selesai&&wkt(t.selesai)+' oleh '+t.tutup)+br('Yang diperbaiki',t.hasil)+br('Lama BD',lama((t.buka?Date.now():ms(t.selesai))-ms(t.rusak)))+'</dl>'+
-      (ub?'<div class="smBr"><button type="button" class="smB u" id="rcU">Isi mekanik / progres</button><button type="button" class="smB h" id="rcS">Selesai, unit ready</button><button type="button" class="smB m" id="rcB">Batalkan laporan</button></div>':'')+'<div id="rcL"><p class="muted">Memuat catatan…</p></div>');
-    if(ub){ el('rcU').onclick=function(){ progres(t); }; el('rcS').onclick=function(){ selesai(t); }; el('rcB').onclick=function(){ alasan('Batalkan laporan '+t.unit,'Dipakai kalau salah input. Laporan batal tidak dihitung BD.',function(d){ return srv('posBatal',{id:t.id,alasan:d.alasan}).then(segar('pos')); }); }; }
+    buka(t.unit,'<p style="margin:6px 0 12px">'+cap(t)+' <span class="muted">'+t.id+'</span></p><dl class="smRi">'+br('Kerusakan',t.kerusakan)+br('Jenis',t.jenis)+br('Keterangan',t.ket)+br('Lokasi',t.lokasi)+br('Driver',t.driver)+br('Jam rusak',wkt(t.rusak))+br('Dilaporkan',t.oleh+', '+wkt(t.lapor))+br('Mekanik',t.mekanik)+br('Alasan pending',t.buka&&pend(t)&&t.pending)+br('Mulai dikerjakan',t.mulai&&wkt(t.mulai))+br('Target selesai',t.target&&wkt(t.target))+br('Selesai',t.selesai&&wkt(t.selesai)+' oleh '+t.tutup)+br('Yang diperbaiki',t.hasil)+br('Lama BD',lama((t.buka?Date.now():ms(t.selesai))-ms(t.rusak)))+'</dl>'+
+      (ub?'<div class="smBr"><button type="button" class="smB h" id="rcS">Selesai</button>'+(pend(t)?'<button type="button" class="smB u" id="rcL2">Lanjut dikerjakan</button>':'<button type="button" class="smB k" id="rcP">Pending</button>')+'</div><div class="smBr" style="margin-top:9px"><button type="button" class="smB" id="rcU">Ganti mekanik</button><button type="button" class="smB m" id="rcB">Batalkan laporan</button></div>':'')+'<div id="rcL"><p class="muted">Memuat catatan…</p></div>');
+    if(ub){ el('rcU').onclick=function(){ form('Ganti mekanik '+t.unit,inMek('Mekanik',t.mekanik),['Simpan mekanik'],function(d){ return srv('posUpdate',{cid:d.cid,id:t.id,status:t.status==='MENUNGGU'?'DIKERJAKAN':t.status,mekanik:d.mekanik,catatan:pend(t)?t.pending||'Ganti mekanik':'Ganti mekanik'}).then(segar('pos')); },'Mekanik diganti.'); pasMek(); };
+      if(el('rcP')) el('rcP').onclick=function(){ pending(t); };
+      if(el('rcL2')) el('rcL2').onclick=function(){ var b=this; b.disabled=true; srv('posUpdate',{cid:cid(),id:t.id,status:'DIKERJAKAN',mekanik:t.mekanik}).then(segar('pos')).then(function(){ tutup(); toast(t.unit+' lanjut dikerjakan.'); },function(x){ b.disabled=false; toast(x.message); }); }; el('rcS').onclick=function(){ selesai(t); }; el('rcB').onclick=function(){ alasan('Batalkan laporan '+t.unit,'Dipakai kalau salah input. Laporan batal tidak dihitung BD.',function(d){ return srv('posBatal',{id:t.id,alasan:d.alasan}).then(segar('pos')); }); }; }
     srv('posRincian',t.id).then(function(r){ var w=el('rcL'); if(!w) return; w.innerHTML=(r.foto.awal||r.foto.akhir?'<div class="smFt">'+[['awal','Foto kerusakan'],['akhir','Foto selesai']].map(function(f){ return r.foto[f[0]]?'<figure><img alt="'+f[1]+'" src="'+e(r.foto[f[0]])+'">'+f[1]+'</figure>':''; }).join('')+'</div>':'')+'<ol class="smJj">'+r.progres.map(function(p){ return '<li><b>'+e((ST[p.status]||['Dibatalkan'])[0])+'</b>'+(p.mekanik?' · '+e(p.mekanik):'')+(p.catatan?'<br>'+e(p.catatan):'')+'<small>'+wkt(p.waktu)+', '+e(p.oleh)+'</small></li>'; }).join('')+'</ol>'; },function(x){ var w=el('rcL'); if(w) w.innerHTML='<p class="smSalah">Catatan gagal dimuat: '+e(x.message)+'</p>'; });
   }
-  function progres(t){
-    form('Progres '+t.unit,'<div class="smL" id="pgS">Status</div><div class="smPil" role="radiogroup" aria-labelledby="pgS">'+[['MENUNGGU','Menunggu'],['DIKERJAKAN','Dikerjakan'],['TUNGGU PART','Tunggu part']].map(function(s){ return '<label><input type="radio" name="status" value="'+s[0]+'"'+((t.status==='MENUNGGU'?'DIKERJAKAN':t.status)===s[0]?' checked':'')+'><span>'+s[1]+'</span></label>'; }).join('')+'</div>'+
-      '<label class="smL" for="pg1">Nama mekanik</label><input class="smI" id="pg1" name="mekanik" maxlength="100" value="'+e(t.mekanik)+'"><label class="smL" for="pg2">Catatan pekerjaan / part yang ditunggu</label><textarea class="smI" id="pg2" name="catatan" maxlength="500"></textarea><label class="smL" for="pg3">Target selesai <small>(boleh kosong)</small></label><input class="smI" id="pg3" name="target" type="date" value="'+e(t.target)+'">',
-      ['Simpan progres'],function(d){ d.id=t.id; return srv('posUpdate',d).then(segar('pos')); },'Progres tersimpan.');
+  function pending(t){
+    form('Pending '+t.unit,'<div class="smL" id="pdA">Kenapa pending?</div><div class="smPil" role="radiogroup" aria-labelledby="pdA">'+['Tunggu part','Tunggu mekanik','Tunggu alat','Tunggu persetujuan biaya','Lainnya'].map(function(s,i){ return '<label><input type="radio" name="sebab" value="'+s+'"'+(i?'':' checked')+'><span>'+s+'</span></label>'; }).join('')+'</div>'+
+      '<label class="smL" for="pd1">Penjelasan <small>(boleh kosong, kecuali Lainnya)</small></label><input class="smI" id="pd1" name="ket" maxlength="300" placeholder="Contoh: kampas rem belum datang">',
+      ['Simpan pending','k'],function(d){ var k=d.ket.trim(); if(d.sebab==='Lainnya'&&!k) throw new Error('Tulis dulu alasannya.'); return srv('posUpdate',{cid:d.cid,id:t.id,status:'PENDING',mekanik:t.mekanik,catatan:d.sebab==='Lainnya'?k:d.sebab+(k?': '+k:'')}).then(segar('pos')); },t.unit+' ditandai pending.');
   }
   function selesai(t){
-    form('Selesaikan '+t.unit,'<label class="smL" for="sl1">Nama mekanik</label><input class="smI" id="sl1" name="mekanik" maxlength="100" required value="'+e(t.mekanik)+'"><label class="smL" for="sl2">Apa yang diperbaiki</label><textarea class="smI" id="sl2" name="hasil" maxlength="500" required></textarea><label class="smL" for="sl3">Jam selesai (WIB)</label><input class="smI" id="sl3" name="jam" type="datetime-local" min="'+e(t.rusak.replace(' ','T'))+'" max="'+wib()+'" value="'+wib()+'" required>'+inFoto('Foto sesudah diperbaiki'),
-      ['Selesai, unit ready','h'],function(d){ d.id=t.id; return srv('posSelesai',d).then(segar('pos')); },t.unit+' sudah ready.');
+    form('Selesai '+t.unit,(t.mekanik?'<p class="cat" style="margin-top:8px">Dikerjakan '+e(t.mekanik)+'.</p>':inMek('Mekanik',''))+'<label class="smL" for="sl2">Yang diperbaiki <small>(boleh kosong)</small></label><input class="smI" id="sl2" name="hasil" maxlength="500"><label class="smL" for="sl3">Jam selesai (WIB)</label><input class="smI" id="sl3" name="jam" type="datetime-local" value="'+wib()+'" required>'+inFoto('Foto sesudah diperbaiki'),
+      ['Unit ready lagi','h'],function(d){ d.id=t.id; return srv('posSelesai',d).then(segar('pos')); },t.unit+' sudah ready.'); pasMek();
+  }
+  /* ---- Export PDF per unit per hari. Jam BD dihitung per tanggal 00.00 - 24.00 WIB. */
+  var PK_MULAI='2026-12-25'; /* Pos Kontrol mulai dipakai; sebelum itu status unit memang tidak tercatat */
+  function geser(t,x){ return new Date(Date.parse(t+'T00:00:00Z')+x*864e5).toISOString().slice(0,10); }
+  function tglP(t){ return ['Min','Sen','Sel','Rab','Kam','Jum','Sab'][new Date(t+'T00:00:00Z').getUTCDay()]+' '+Number(t.slice(8))+' '+BL[Number(t.slice(5,7))-1]+' '+t.slice(0,4); }
+  function rentang(d){ var h=wib().slice(0,10), a, z; if(d.per==='hari') a=z=d.tgl; else if(d.per==='minggu'&&d.tgl){ a=geser(d.tgl,-((new Date(d.tgl+'T00:00:00Z').getUTCDay()+6)%7)); z=geser(a,6); } else if(d.per==='bulan'){ a=d.bln+'-01'; z=geser(geser(a,32).slice(0,8)+'01',-1); } else if(d.per==='rentang'){ a=d.tgl; z=d.tgl2; }
+    if(!a||!z) throw new Error('Tanggalnya belum lengkap.'); if(z<a) throw new Error('Tanggal akhir lebih awal dari tanggal mulai.'); if(a>h) throw new Error('Tanggal itu belum terjadi.'); if(z>h) z=h; if((Date.parse(z)-Date.parse(a))/864e5>92) throw new Error('Paling panjang 3 bulan sekali cetak.'); return [a,z]; }
+  function eksporPos(){
+    var h=wib().slice(0,10);
+    form('Export PDF','<div class="smL" id="exP">Periode</div><div class="smPil" role="radiogroup" aria-labelledby="exP">'+[['hari','Harian'],['minggu','Mingguan'],['bulan','Bulanan'],['rentang','Rentang tanggal']].map(function(p,i){ return '<label><input type="radio" name="per" value="'+p[0]+'"'+(i?'':' checked')+'><span>'+p[1]+'</span></label>'; }).join('')+'</div>'+
+      '<div id="exT"><label class="smL" for="ex1" id="exL">Tanggal</label><input class="smI" id="ex1" name="tgl" type="date" max="'+h+'" value="'+h+'"></div><div id="exZ" hidden><label class="smL" for="ex2">Sampai tanggal</label><input class="smI" id="ex2" name="tgl2" type="date" max="'+h+'" value="'+h+'"></div><div id="exB" hidden><label class="smL" for="ex3">Bulan</label>'+pilBulan('ex3',h.slice(0,7)).replace('<select','<select name="bln"')+'</div>'+
+      '<label class="smL" for="ex4">Unit</label><select class="smI" id="ex4" name="unit">'+opsi(D.pos.unit,'','Semua unit')+'</select><p class="cat" id="exK" style="margin:12px 0 0" role="status"></p>',
+      ['Buat PDF'],function(d){ var r=rentang(d); return (lihat('dash')&&!D.dash?srv('getDashboardSun',false).then(function(x){ D.dash=x; },function(){}):Promise.resolve()).then(function(){ pdfPos(r[0],r[1],d.unit?[d.unit]:D.pos.unit); }); },'PDF sudah dibuat.');
+    var F=el('sbF'), at=function(){ var p=F.elements.per.value; el('exT').hidden=p==='bulan'; el('exB').hidden=p!=='bulan'; el('exZ').hidden=p!=='rentang'; el('exL').textContent=p==='rentang'?'Dari tanggal':p==='minggu'?'Salah satu tanggal di minggu itu':'Tanggal'; var k=''; try{ var r=rentang({per:p,tgl:F.elements.tgl.value,tgl2:F.elements.tgl2.value,bln:F.elements.bln.value}); k=r[0]===r[1]?tglP(r[0]):tglP(r[0])+' sampai '+tglP(r[1]); }catch(x){ k=x.message; } el('exK').textContent=k; };
+    F.addEventListener('change',at); at();
+  }
+  function laporanPos(a,z,unit){
+    var kini=Date.now(), hari=[], t; for(t=a;t<=z;t=geser(t,1)) hari.push(t);
+    var rit=function(u,g){ var b=D.dash&&D.dash.bulan.filter(function(x){ return x.key===g.slice(0,7); })[0], v=b&&b.unit.filter(function(x){ return x.nama.replace(/\D/g,'')===u.replace(/\D/g,''); })[0]; return v?v.hari[Number(g.slice(8))-1]||0:null; };
+    return unit.map(function(u){ var o={unit:u,bd:0,ada:0,rit:0,adaRit:0,kali:{},baris:[]};
+      hari.forEach(function(g){ var p=ms(g+' 00:00'), q=Math.min(p+864e5,kini), j=0, k=[], m=[], c=[], r=rit(u,g);
+        D.pos.tiket.forEach(function(x){ if(x.unit!==u) return; var s=Math.max(p,ms(x.rusak)), f=Math.min(q,x.buka?kini:ms(x.selesai)); if(ms(x.rusak)>=q||f<s||(!x.buka&&ms(x.selesai)<p)) return; j+=f-s; o.kali[x.id]=1; k.push(x.kerusakan); if(x.mekanik&&m.indexOf(x.mekanik)<0) m.push(x.mekanik); c.push([x.ket,x.buka?(pend(x)?'Pending: '+(x.pending||'alasan tidak diisi'):'Masih dikerjakan'):x.selesai.slice(0,10)===g?'Selesai '+x.selesai.slice(11).replace(':','.')+(x.hasil?', '+x.hasil:''):''].filter(Boolean).join('. ')); });
+        var tahu=k.length||g>=PK_MULAI; if(tahu){ o.bd+=j; o.ada+=q-p; } if(r!=null){ o.rit+=r; o.adaRit=1; }
+        o.baris.push({tgl:g,rit:r,status:k.length?'BD':tahu?'Ready':'tidak tersedia',bd:k.length?lama(j):tahu?'-':'',rusak:k.join('; '),mek:m.join(', '),ket:c.filter(Boolean).join('; ')}); });
+      o.kali=Object.keys(o.kali).length; return o; });
+  }
+  function pdfPos(a,z,unit){
+    if(!(window.jspdf&&window.jspdf.jsPDF)) throw new Error('Komponen PDF belum selesai dimuat, coba lagi sebentar.');
+    var L=laporanPos(a,z,unit), dr=lihat('dash'), d=new window.jspdf.jsPDF({orientation:'landscape',unit:'pt',format:'a4'}), x=36, kep={fillColor:[21,101,192],textColor:255,fontStyle:'bold'}, R=function(v){ return v==null?'tidak tersedia':n(v,1); }, y;
+    d.setFont('helvetica','bold'); d.setFontSize(17); d.text('Laporan Harian Unit SUN',x,42);
+    d.setFont('helvetica','normal'); d.setFontSize(10.5); d.text((a===z?tglP(a):tglP(a)+' sampai '+tglP(z))+', '+(unit.length>1?unit.length+' unit':unit[0])+'. Dibuat '+wkt(wib().replace('T',' '))+' oleh '+SAYA.nama+'.',x,59);
+    d.setFontSize(9); d.setTextColor(90); var ct=d.splitTextToSize('Jam BD dari laporan Pos Kontrol, dihitung per tanggal 00.00 sampai 24.00 WIB.'+(a<PK_MULAI?' Pos Kontrol baru dipakai sejak '+tglP(PK_MULAI)+'.':'')+(dr?' Rit dari Dashboard Vendor (tab SUN), 0 bisa berarti belum diinput.':''),770); d.text(ct,x,74); d.setTextColor(0);
+    d.autoTable({startY:76+ct.length*11,margin:{left:x,right:x},head:[['Unit'].concat(dr?['Rit']:[],['Berapa kali BD','Total BD','Siap jalan'])],body:L.map(function(o){ return [o.unit].concat(dr?[o.adaRit?n(o.rit,1):'tidak tersedia']:[],o.ada?[o.kali,o.bd||o.kali?lama(o.bd):'-',Math.round((1-o.bd/o.ada)*100)+'%']:['tidak tersedia','tidak tersedia','tidak tersedia']); }),styles:{fontSize:9.5},headStyles:kep});
+    y=d.lastAutoTable.finalY+24;
+    L.forEach(function(o){ if(y>500){ d.addPage(); y=42; } d.setFont('helvetica','bold'); d.setFontSize(12); d.text(o.unit,x,y);
+      d.autoTable({startY:y+7,margin:{left:x,right:x,top:36,bottom:34},head:[['Tanggal'].concat(dr?['Rit']:[],['Status','Jam BD','Kerusakan','Mekanik','Keterangan'])],body:o.baris.map(function(b){ return [tglP(b.tgl)].concat(dr?[R(b.rit)]:[],[b.status,b.bd,b.rusak,b.mek,b.ket]); }),theme:'grid',styles:{fontSize:8.5,cellPadding:3.5,overflow:'linebreak'},headStyles:kep,rowPageBreak:'avoid',
+        didParseCell:function(c){ if(c.section==='body'&&c.cell.raw==='BD'){ c.cell.styles.textColor=[190,30,30]; c.cell.styles.fontStyle='bold'; } }}); y=d.lastAutoTable.finalY+24; });
+    var p=d.internal.getNumberOfPages(); for(var i=1;i<=p;i++){ d.setPage(i); d.setFont('helvetica','normal'); d.setFontSize(8.5); d.setTextColor(110); d.text('Halaman '+i+' dari '+p,806,577,{align:'right'}); }
+    d.save('Laporan-Unit-'+(unit.length>1?'SUN':unit[0].replace(/\s+/g,'-'))+'-'+a+(a===z?'':'-sd-'+z)+'.pdf');
   }
   function alasan(j,k,fn,tb){ form(j,'<p class="cat" style="margin-top:8px">'+k+'</p><label class="smL" for="al1">Alasan</label><textarea class="smI" id="al1" name="alasan" maxlength="200" required></textarea>',[tb||'Batalkan','m'],fn,'Sudah dicatat.'); }
 
