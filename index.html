@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-app="sun-3.5">
+<html lang="id" data-app="sun-3.6">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -920,7 +920,7 @@ html[data-theme] .i-keluar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.
 @keyframes apMuncul{from{opacity:0}}html.app .hal,html.app #dash{animation:apMuncul .16s}
 @media(prefers-reduced-motion:reduce){.halNav *,.apM button,.akB s,.akB s::before{transition:none !important}.apG,#sunBox .box,html.app .hal,html.app #dash{animation:none !important}}
 </style>
-<script src="adegan/adegan.js?v=35"></script>
+<script src="adegan/adegan.js?v=36"></script>
 <style id="temaParis">
 /* ===== TEMA PARIS (sun-3.0): malam Paris + kuningan, plakat enamel, panel boiserie. Lapisan terakhir: menimpa warna & bentuk di atas, bukan susunannya. ===== */
 :root[data-theme="light"]{--bg:#e4e8ef;--panel:#fdfdfe;--panel2:#f1f3f8;--line:#d5dae5;--txt:#101a33;--muted:#525d75;--gray:#8089a0;--strong:#101a33;--accent:#1f417f;--cyan:#1f417f;--green:#14593f;--amber:#855208;--red:#96203a;--purple:#54407f;--utama:#1b3769;--isi:#1b3769;--tint:#dde5f4;--lembut:#f1f3f8;--cekung:#d9deea;--tebal:#b4bccd;--emas:#a67c33;
@@ -957,8 +957,10 @@ html[data-theme] .panel.adegan{padding:0;overflow:hidden}.adG{position:relative;
 .adC{padding:14px 18px 15px}.adU{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.adU b{font:700 22px/1.15 var(--judul)}.adU span{font:800 22px var(--mono)}.adC dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin:11px 0 0}.adC dt{color:var(--muted);font-size:12.5px;line-height:1.3}.adC dd{margin:1px 0 0;font-weight:700;font-size:14.5px}.adS{margin:11px 0 0;color:var(--muted);font-size:12px}.adC .cat{margin:0}@media(max-width:480px){.adC{padding:12px 16px 13px}.adC dl{gap:8px 10px}.adC dt{font-size:12px}.adC dd{font-size:14px}}
 body.halRumah .head .prM,html.app body.halRumah .head .prM,html[data-theme].app body.halRumah .head .kpGambar{display:none !important}
 .brBar button small{display:block;font:600 11.5px/1.1 var(--mono);margin-top:2px;opacity:.95}.apK .brBar button{min-height:52px}.pkH{font-weight:800}
-/* Beranda di HP: penuh sampai tepi layar (Reza 25 Des) */
-@media(max-width:759px){html.app[data-theme] body.halRumah #hal_rumah{margin-left:-14px;margin-right:-14px}html[data-theme] body.halRumah .apK,html[data-theme] body.halRumah .apK>div{gap:8px}html[data-theme] body.halRumah #hal_rumah .panel{border-radius:0;outline:0;box-shadow:none;border-left:0;border-right:0}}
+/* Beranda HP & tab: penuh sampai tepi layar (Reza 25 Des) */
+html[data-theme] .panel.adegan{margin:0 0 16px}
+@media(max-width:1400px){html[data-theme] body.halRumah #hal_rumah{margin-left:-14px;margin-right:-14px}html[data-theme] body.halRumah .apK,html[data-theme] body.halRumah .apK>div{gap:8px}html[data-theme] body.halRumah #hal_rumah .panel{border-radius:0;outline:0;box-shadow:none;border-left:0;border-right:0}html[data-theme] body.halRumah .panel.adegan{margin-bottom:8px}}
+@media(min-width:1000px){.panel.adegan{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.panel.adegan .adC{align-self:center;padding:20px 26px}.adegan .adU{flex-direction:column-reverse;gap:4px}.adegan .adU span{font-size:46px;line-height:1}.adegan .adU b{font-size:28px}.adegan .adC dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;margin-top:22px}.adegan .adC dt{font-size:13.5px}.adegan .adC dd{font-size:17px}.adegan .adS{margin-top:20px}}
 /* boiserie: bingkai kuningan tipis di dalam panel */
 html[data-theme] .panel,html[data-theme] .card,html[data-theme] .box .panel,html[data-theme] .box .card{border-radius:14px;outline:1px solid color-mix(in srgb,var(--emas) 42%,transparent);outline-offset:-6px}
 html[data-theme] .card{padding:17px}html[data-theme] #cards .card::before{display:none}
@@ -1185,7 +1187,7 @@ html[data-theme] .toast::before{content:"";position:absolute;left:20px;top:50%;w
       '<section class="panel"><h2 class="apJ">Perlu perhatian</h2>'+(kerja.length?kerja.map(function(k){ return '<button type="button" class="brP" data-b="'+e(k[0])+'"><span class="ik '+k[1]+'"></span><span><b>'+e(k[2])+'</b><small>'+e(k[3])+'</small></span></button>'; }).join(''):P&&(K||!lihat('kas'))?'<p class="apBeres">Semua unit ready dan tidak ada yang menunggumu.</p>':GAGAL.pos||GAGAL.kas?'<p class="apBeres">Belum bisa dimuat. Cek sinyal, lalu buka lagi Beranda.</p>':'<div class="apT" style="min-height:0"><span class="apG"></span><span class="apG"></span></div>')+'</section>'+
       '<section class="panel"><h2 class="apJ">Ringkasan</h2>'+ring.map(function(r){ return '<button type="button" class="apR" data-b="'+r[0]+'">'+r[1]+'<b>'+e(S[r[0]])+'</b></button>'; }).join('')+'</section>'+
       (iosBiasa()&&!tutupPasang()?'<section class="panel apPs"><span class="ik i-rumah"></span><div><b>Pasang di layar utama</b><p>Tekan tombol Bagikan di Safari, lalu pilih Tambah ke Layar Utama. Nanti terbuka penuh tanpa bilah alamat.</p><button type="button" class="smB" id="apNanti">Mengerti</button></div></section>':'')+'</div></div>';
-    if(window.sunAdegan) window.sunAdegan(w.querySelector('.apK>div'));
+    if(window.sunAdegan) window.sunAdegan(w);
     if(el('apNanti')) el('apNanti').onclick=function(){ try{ localStorage.setItem('sunPasang','1'); }catch(x){} tutupPasang.ya=1; GB.rumah(); };
     w.onclick=function(ev){ var q=ev.target.closest('[data-b]'); if(!q) return; q=q.getAttribute('data-b'); var t; if(q==='akun') return akun();
       if(q.indexOf('t:')===0) t=buk.filter(function(x){return x.id===q.slice(2);})[0]; else if(q.indexOf('u:')===0){ t=bd(q.slice(2)); if(!t){ bisa('posLapor')?lapor(q.slice(2)):window.halBuka('pos'); return; } }
