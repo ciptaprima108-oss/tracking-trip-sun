@@ -45,7 +45,7 @@ class MainActivity : Activity() {
         web = WebView(this)
         putus = layarPutus()
         setContentView(FrameLayout(this).apply { addView(web); addView(putus) })
-        web.setBackgroundColor(Color.parseColor("#0B2A6B"))
+        web.setBackgroundColor(Color.parseColor("#0B1430"))
         web.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
@@ -76,7 +76,7 @@ class MainActivity : Activity() {
             override fun onShowFileChooser(v: WebView, cb: ValueCallback<Array<Uri>>, p: FileChooserParams): Boolean {
                 tunggu?.onReceiveValue(null)
                 tunggu = cb
-                return pilihFoto()
+                return pilihFoto(p.acceptTypes.any { it.contains("pdf") }, p.mode == FileChooserParams.MODE_OPEN_MULTIPLE)
             }
         }
         web.setDownloadListener { url, _, _, _, _ ->
@@ -96,7 +96,7 @@ class MainActivity : Activity() {
     private fun layarPutus() = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         gravity = Gravity.CENTER
-        setBackgroundColor(Color.parseColor("#0B2A6B"))
+        setBackgroundColor(Color.parseColor("#0B1430"))
         visibility = View.GONE
         addView(TextView(context).apply {
             text = "Tidak ada internet.\nPeriksa sinyal, lalu coba lagi."
@@ -107,13 +107,14 @@ class MainActivity : Activity() {
     }
 
     /** Kamera dan galeri dalam satu pilihan. Kamera dibuka lewat aplikasi kamera HP, jadi tidak perlu izin kamera. */
-    private fun pilihFoto(): Boolean {
+    private fun pilihFoto(pdf: Boolean, banyak: Boolean): Boolean {
         val berkas = File(File(cacheDir, "berkas").apply { mkdirs() }, "foto-${System.currentTimeMillis()}.jpg")
         foto = FileProvider.getUriForFile(this, "$packageName.berkas", berkas)
         val kamera = Intent(MediaStore.ACTION_IMAGE_CAPTURE).putExtra(MediaStore.EXTRA_OUTPUT, foto)
             .addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION or Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        val galeri = Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE)
-        val pilih = Intent.createChooser(galeri, "Ambil atau pilih foto")
+        val galeri = Intent(Intent.ACTION_GET_CONTENT).setType(if (pdf) "*/*" else "image/*").addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_ALLOW_MULTIPLE, banyak)
+        if (pdf) galeri.putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("application/pdf", "image/*"))
+        val pilih = Intent.createChooser(galeri, if (pdf) "Pilih PDF atau foto DO" else "Ambil atau pilih foto")
         if (kamera.resolveActivity(packageManager) != null) pilih.putExtra(Intent.EXTRA_INITIAL_INTENTS, arrayOf(kamera))
         return try { startActivityForResult(pilih, 7); true } catch (e: ActivityNotFoundException) { tunggu = null; false }
     }
@@ -121,8 +122,9 @@ class MainActivity : Activity() {
     @Deprecated("cukup untuk Activity biasa")
     override fun onActivityResult(kode: Int, hasil: Int, data: Intent?) {
         if (kode != 7) return super.onActivityResult(kode, hasil, data)
-        val u = if (hasil != RESULT_OK) null else data?.data ?: foto
-        tunggu?.onReceiveValue(if (u == null) null else arrayOf(u))
+        val klip = data?.clipData
+        val u = if (hasil != RESULT_OK) null else if (klip != null && klip.itemCount > 0) Array(klip.itemCount) { klip.getItemAt(it).uri } else (data?.data ?: foto)?.let { arrayOf(it) }
+        tunggu?.onReceiveValue(u)
         tunggu = null
     }
 
