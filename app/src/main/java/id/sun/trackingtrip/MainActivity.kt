@@ -1,0 +1,167 @@
+package id.sun.trackingtrip
+
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.ContentValues
+import android.content.Intent
+import android.graphics.Color
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.os.Environment
+import android.provider.MediaStore
+import android.util.Base64
+import android.view.Gravity
+import android.view.View
+import android.webkit.JavascriptInterface
+import android.webkit.ValueCallback
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
+import android.webkit.WebResourceRequest
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.Button
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+import androidx.core.content.FileProvider
+import java.io.File
+
+/** Pembungkus halaman Tracking Trip SUN. Fitur baru di halaman langsung muncul tanpa ganti APK. */
+class MainActivity : Activity() {
+    private val alamat = "https://ciptaprima108-oss.github.io/tracking-trip-sun/"
+    private val tuan = "ciptaprima108-oss.github.io"
+    private lateinit var web: WebView
+    private lateinit var putus: View
+    private var tunggu: ValueCallback<Array<Uri>>? = null
+    private var foto: Uri? = null
+    private var gagal = false
+
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(s: Bundle?) {
+        super.onCreate(s)
+        web = WebView(this)
+        putus = layarPutus()
+        setContentView(FrameLayout(this).apply { addView(web); addView(putus) })
+        web.setBackgroundColor(Color.parseColor("#0B2A6B"))
+        web.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+            allowFileAccess = false
+            textZoom = 100
+            userAgentString = "$userAgentString TripSUN/1.0"
+        }
+        web.addJavascriptInterface(Jembatan(), "AndroidSun")
+        web.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest): Boolean {
+                if (r.url.scheme == "https" && r.url.host == tuan) return false
+                if (r.url.scheme in listOf("https", "http", "tel", "mailto", "whatsapp", "geo")) keluar(r.url)
+                return true
+            }
+            override fun onPageStarted(v: WebView, url: String?, i: android.graphics.Bitmap?) { gagal = false }
+            override fun onPageFinished(v: WebView, url: String?) {
+                putus.visibility = if (gagal) View.VISIBLE else View.GONE
+                // catat nama berkas yang diunduh (PDF), karena DownloadListener tidak memberi tahu namanya
+                v.evaluateJavascript("(function(){if(window._unduh)return;window._unduh=1;var d=EventTarget.prototype.dispatchEvent,c=HTMLElement.prototype.click;" +
+                    "EventTarget.prototype.dispatchEvent=function(e){if(this.tagName==='A'&&this.download)window._namaUnduh=this.download;return d.call(this,e)};" +
+                    "HTMLElement.prototype.click=function(){if(this.tagName==='A'&&this.download)window._namaUnduh=this.download;return c.call(this)};})()", null)
+            }
+            override fun onReceivedError(v: WebView, r: WebResourceRequest, e: WebResourceError) {
+                if (r.isForMainFrame) { gagal = true; putus.visibility = View.VISIBLE }
+            }
+        }
+        web.webChromeClient = object : WebChromeClient() {
+            override fun onShowFileChooser(v: WebView, cb: ValueCallback<Array<Uri>>, p: FileChooserParams): Boolean {
+                tunggu?.onReceiveValue(null)
+                tunggu = cb
+                return pilihFoto()
+            }
+        }
+        web.setDownloadListener { url, _, _, _, _ ->
+            if (!url.startsWith("blob:$alamatAsal")) { keluar(Uri.parse(url)); return@setDownloadListener }
+            web.evaluateJavascript("fetch('" + url.replace("'", "") + "').then(function(r){return r.blob()}).then(function(b){var f=new FileReader();" +
+                "f.onload=function(){AndroidSun.simpan(window._namaUnduh||'Tracking-Trip-SUN.pdf',b.type||'application/pdf',String(f.result).split(',')[1])};f.readAsDataURL(b)})", null)
+        }
+        web.loadUrl(alamat)
+    }
+
+    private val alamatAsal get() = "https://$tuan/"
+    private fun pesan(t: String) = Toast.makeText(this, t, Toast.LENGTH_LONG).show()
+    private fun keluar(u: Uri) {
+        try { startActivity(Intent(Intent.ACTION_VIEW, u)) } catch (e: ActivityNotFoundException) { pesan("Tidak ada aplikasi untuk membuka link ini.") }
+    }
+
+    private fun layarPutus() = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        gravity = Gravity.CENTER
+        setBackgroundColor(Color.parseColor("#0B2A6B"))
+        visibility = View.GONE
+        addView(TextView(context).apply {
+            text = "Tidak ada internet.\nPeriksa sinyal, lalu coba lagi."
+            textSize = 18f; setTextColor(Color.WHITE); gravity = Gravity.CENTER; setPadding(48, 0, 48, 48)
+        })
+        addView(Button(context).apply { text = "Coba lagi"; setOnClickListener { web.loadUrl(alamat) } },
+            LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+    }
+
+    /** Kamera dan galeri dalam satu pilihan. Kamera dibuka lewat aplikasi kamera HP, jadi tidak perlu izin kamera. */
+    private fun pilihFoto(): Boolean {
+        val berkas = File(File(cacheDir, "berkas").apply { mkdirs() }, "foto-${System.currentTimeMillis()}.jpg")
+        foto = FileProvider.getUriForFile(this, "$packageName.berkas", berkas)
+        val kamera = Intent(MediaStore.ACTION_IMAGE_CAPTURE).putExtra(MediaStore.EXTRA_OUTPUT, foto)
+            .addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION or Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        val galeri = Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE)
+        val pilih = Intent.createChooser(galeri, "Ambil atau pilih foto")
+        if (kamera.resolveActivity(packageManager) != null) pilih.putExtra(Intent.EXTRA_INITIAL_INTENTS, arrayOf(kamera))
+        return try { startActivityForResult(pilih, 7); true } catch (e: ActivityNotFoundException) { tunggu = null; false }
+    }
+
+    @Deprecated("cukup untuk Activity biasa")
+    override fun onActivityResult(kode: Int, hasil: Int, data: Intent?) {
+        if (kode != 7) return super.onActivityResult(kode, hasil, data)
+        val u = if (hasil != RESULT_OK) null else data?.data ?: foto
+        tunggu?.onReceiveValue(if (u == null) null else arrayOf(u))
+        tunggu = null
+    }
+
+    /** Tombol kembali: tutup form, lalu ke Beranda, baru keluar aplikasi. */
+    @Deprecated("cukup untuk Activity biasa")
+    override fun onBackPressed() {
+        if (putus.visibility == View.VISIBLE) { finish(); return }
+        web.evaluateJavascript("(function(){try{var o=document.querySelector('.overlay.show');if(o){var b=[].filter.call(o.querySelectorAll('button'),function(x){return /tutup/i.test(x.innerText+x.className+(x.getAttribute('aria-label')||''))})[0]||o.querySelector('.close');if(b)b.click();else o.classList.remove('show');return 1}" +
+            "if(!document.documentElement.classList.contains('belumMasuk')&&window.sunHal&&sunHal!=='rumah'){halBuka('rumah');return 1}}catch(e){}return 0})()") { if (it != "1") moveTaskToBack(true) }
+    }
+
+    override fun onPause() { super.onPause(); web.onPause() }
+    override fun onResume() { super.onResume(); web.onResume() }
+    override fun onDestroy() { web.destroy(); super.onDestroy() }
+
+    inner class Jembatan {
+        @JavascriptInterface
+        fun simpan(nama: String, mime: String, isi: String) {
+            val n = nama.replace(Regex("[^A-Za-z0-9._ -]"), "_").take(100)
+            try {
+                val b = Base64.decode(isi, Base64.DEFAULT)
+                val u: Uri
+                if (Build.VERSION.SDK_INT >= 29) {
+                    val v = ContentValues().apply {
+                        put(MediaStore.Downloads.DISPLAY_NAME, n); put(MediaStore.Downloads.MIME_TYPE, mime)
+                        put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Tracking Trip SUN")
+                    }
+                    u = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v)!!
+                    contentResolver.openOutputStream(u)!!.use { it.write(b) }
+                } else {
+                    val f = File(File(cacheDir, "berkas").apply { mkdirs() }, n)
+                    f.writeBytes(b)
+                    u = FileProvider.getUriForFile(this@MainActivity, "$packageName.berkas", f)
+                }
+                runOnUiThread {
+                    if (Build.VERSION.SDK_INT >= 29) pesan("$n tersimpan di folder Download.")
+                    try { startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(u, mime).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)) } catch (e: ActivityNotFoundException) { }
+                }
+            } catch (e: Exception) { runOnUiThread { pesan("Berkas gagal disimpan: ${e.message}") } }
+        }
+    }
+}

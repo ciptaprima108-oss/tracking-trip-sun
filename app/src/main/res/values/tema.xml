@@ -1,0 +1,10 @@
+<resources>
+    <color name="dasar">#0B2A6B</color>
+    <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/dasar</item>
+        <item name="android:statusBarColor">@color/dasar</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/dasar</item>
+        <item name="android:colorAccent">#1565C0</item>
+    </style>
+</resources>
