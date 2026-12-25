@@ -15,6 +15,7 @@ import android.util.Base64
 import android.view.Gravity
 import android.view.View
 import android.webkit.JavascriptInterface
+import android.webkit.PermissionRequest
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
@@ -38,6 +39,7 @@ class MainActivity : Activity() {
     private var tunggu: ValueCallback<Array<Uri>>? = null
     private var foto: Uri? = null
     private var gagal = false
+    private var mik: PermissionRequest? = null
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(s: Bundle?) {
@@ -51,7 +53,8 @@ class MainActivity : Activity() {
             domStorageEnabled = true
             allowFileAccess = false
             textZoom = 100
-            userAgentString = "$userAgentString AplikasiSUN/1.4"
+            mediaPlaybackRequiresUserGesture = false // voice note yang baru selesai diunduh tetap langsung berbunyi
+            userAgentString = "$userAgentString AplikasiSUN/1.5"
         }
         web.addJavascriptInterface(Jembatan(), "AndroidSun")
         web.webViewClient = object : WebViewClient() {
@@ -73,6 +76,13 @@ class MainActivity : Activity() {
             }
         }
         web.webChromeClient = object : WebChromeClient() {
+            /** Voice note: hanya mikrofon, dan hanya untuk halaman PT SUN sendiri. */
+            override fun onPermissionRequest(r: PermissionRequest) = runOnUiThread {
+                if (r.origin.scheme != "https" || r.origin.host != tuan || PermissionRequest.RESOURCE_AUDIO_CAPTURE !in r.resources) { r.deny(); return@runOnUiThread }
+                if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) r.grant(arrayOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE))
+                else { mik?.deny(); mik = r; requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), 11) }
+            }
+            override fun onPermissionRequestCanceled(r: PermissionRequest) { if (mik == r) mik = null }
             override fun onShowFileChooser(v: WebView, cb: ValueCallback<Array<Uri>>, p: FileChooserParams): Boolean {
                 tunggu?.onReceiveValue(null)
                 tunggu = cb
@@ -138,7 +148,7 @@ class MainActivity : Activity() {
 
     override fun onPause() { super.onPause(); web.onPause() }
     override fun onResume() { super.onResume(); web.onResume() }
-    private fun tujuan(i: Intent?) = i?.getStringExtra("buka")?.takeIf { it in listOf("kas", "nota", "buku") }
+    private fun tujuan(i: Intent?) = i?.getStringExtra("buka")?.takeIf { it in listOf("kas", "nota", "buku", "forum") }
     override fun onNewIntent(i: Intent) {
         super.onNewIntent(i)
         tujuan(i)?.let { web.evaluateJavascript("window.sunBuka&&sunBuka('$it')", null) }
@@ -152,11 +162,17 @@ class MainActivity : Activity() {
     override fun onRequestPermissionsResult(kode: Int, izin: Array<out String>, hasil: IntArray) {
         super.onRequestPermissionsResult(kode, izin, hasil)
         if (kode == 9) jawabKabar()
+        if (kode == 11) {
+            val m = mik; mik = null
+            if (hasil.firstOrNull() == android.content.pm.PackageManager.PERMISSION_GRANTED) m?.grant(arrayOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE)) else m?.deny()
+        }
     }
 
     override fun onDestroy() { web.destroy(); super.onDestroy() }
 
     inner class Jembatan {
+        @JavascriptInterface
+        fun bisaRekam() = true
         @JavascriptInterface
         fun kabarNyala() = runOnUiThread {
             if (Build.VERSION.SDK_INT >= 33 && !Kabar.boleh(this@MainActivity)) requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 9) else jawabKabar()
