@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-app="sun-4.0">
+<html lang="id" data-app="sun-4.1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,6 +15,14 @@
 window.RD_API="https://script.google.com/macros/s/AKfycbxKY8EPFJeMGHpiWwR7lwMCrh3-Pyym4x5NCurHw_flj6yAxb_2BjnHcv1qOLHP2Z3I/exec";
 (function(){
   var token=null; try{ token=localStorage.getItem('sunToken'); }catch(e){}
+  /* Login berlaku 5 jam sejak terakhir disentuh. Layar TV di laptop dikecualikan, memang ditinggal menyala. */
+  var PAKAI=18000000, catatPakai=0;
+  function basi(){ try{ var w=Number(localStorage.getItem('sunPakai')||0); return !!token&&w>0&&Date.now()-w>PAKAI&&localStorage.getItem('sunTvAuto')!=='1'; }catch(e){ return false; } }
+  window.sunPakai=function(){ var k=Date.now(); if(k-catatPakai<20000) return; catatPakai=k; try{ localStorage.setItem('sunPakai',String(k)); }catch(e){} };
+  function cekBasi(){ if(!basi()) return false; window.sunLupa(); location.reload(); return true; }
+  ['pointerdown','keydown'].forEach(function(n){ addEventListener(n,function(ev){ if(cekBasi()){ ev.preventDefault(); ev.stopPropagation(); } else window.sunPakai(); },true); });
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden&&!cekBasi()) window.sunPakai(); }); setInterval(cekBasi,60000);
+  if(basi()){ token=null; try{ localStorage.removeItem('sunToken'); localStorage.removeItem('sunSaya'); Object.keys(localStorage).forEach(function(k){ if(k.indexOf('sunC_')===0) localStorage.removeItem(k); }); }catch(e){} } else if(token) window.sunPakai();
   if(!token||!localStorage.getItem('sunSaya')) document.documentElement.classList.add('belumMasuk');
   /* HP: Mode TV (peta 3D + animasi layar besar) dimatikan, termasuk yang tersimpan dari kunjungan lama */
   window.sunHp=Math.min(screen.width||9999,screen.height||9999)<700;
@@ -602,7 +610,7 @@ html[data-theme].belumMasuk,html.belumMasuk,html[data-theme].belumMasuk body,htm
     google.script.run.withSuccessHandler(function(r){
       b.disabled=false; b.textContent=t;
       if(r.perluSandiBaru){ baru=true; el('mLama').hidden=true; el('mBaru').hidden=false; el('mSub').textContent='Halo '+r.nama+', buat PIN-mu sendiri'; b.textContent='Simpan & masuk'; el('mSandi1').focus(); return; }
-      try{ localStorage.setItem('sunToken',r.token); localStorage.setItem('sunSaya',JSON.stringify(r.saya)); localStorage.removeItem('sunHalaman'); }catch(e){ salah('Browser ini memblokir penyimpanan, jadi tidak bisa tetap masuk.'); return; }
+      try{ localStorage.setItem('sunToken',r.token); localStorage.setItem('sunPakai',String(Date.now())); localStorage.setItem('sunSaya',JSON.stringify(r.saya)); localStorage.removeItem('sunHalaman'); }catch(e){ salah('Browser ini memblokir penyimpanan, jadi tidak bisa tetap masuk.'); return; }
       location.reload();
     }).withFailureHandler(function(e){ b.disabled=false; b.textContent=t; salah(e.message); }).masuk(el('mUser').value.trim(),el('mSandi').value,baru?el('mSandi1').value:'');
   };
