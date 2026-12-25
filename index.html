@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-app="sun-2.0">
+<html lang="id" data-app="sun-2.1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Tracking Trip SUN">
+<meta name="apple-mobile-web-app-title" content="Aplikasi SUN">
 <link rel="apple-touch-icon" href="ikon/ikon-180.png">
 <link rel="icon" type="image/png" href="ikon/ikon-192.png">
 <script>
@@ -26,7 +26,7 @@ window.RD_API="https://script.google.com/macros/s/AKfycbxKY8EPFJeMGHpiWwR7lwMCrh
   window.sunLupa=function(){ token=null; try{ localStorage.removeItem('sunToken'); localStorage.removeItem('sunSaya'); Object.keys(localStorage).forEach(function(k){ if(k.indexOf('sunC_')===0) localStorage.removeItem(k); }); }catch(e){} };
   function kirim(f,a,ok,gagal,ke){
     if(document.documentElement.classList.contains('belumMasuk')&&f!=='masuk') return; /* belum login: jangan minta data */
-    if(!window.RD_API){ setTimeout(function(){ gagal&&gagal(new Error('Server Tracking Trip SUN belum dipasang')); },0); return; }
+    if(!window.RD_API){ setTimeout(function(){ gagal&&gagal(new Error('Server Aplikasi SUN belum dipasang')); },0); return; }
     fetch(window.RD_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({f:f,a:a,t:f==='masuk'?'':token}),redirect:'follow'})
       .then(function(r){ if(!r.ok) throw new Error('Server menjawab '+r.status); return r.json(); })
       .then(function(j){ if(j&&j.ok){ sudah[f]=1; simpan(f,a,j.r); ok&&ok(j.r); } else if(j&&j.masuk){ if(token){ window.sunLupa(); location.reload(); } } else { gagal&&gagal(new Error((j&&j.galat)||'Server tidak menjawab')); } },
@@ -45,7 +45,7 @@ window.RD_API="https://script.google.com/macros/s/AKfycbxKY8EPFJeMGHpiWwR7lwMCrh
   if('serviceWorker' in navigator&&location.protocol==='https:') addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
 })();
 </script>
-<title>Tracking Trip SUN</title>
+<title>Aplikasi SUN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
@@ -573,17 +573,20 @@ html.belumMasuk #masuk{position:fixed;inset:0;z-index:10000;display:grid;place-i
 #masuk .kpMerek{margin-bottom:18px}#masuk .ik.merek{width:50px;height:50px;border-radius:17px;background:linear-gradient(180deg,#2478d4,#0b4aa8);color:#fff}
 #masuk h1{margin:0;font:800 21px/1.25 var(--mono);color:var(--txt)}#masuk .kpMerek p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
 #masuk .smSalah{margin:0 0 12px}
+#masuk [hidden]{display:none !important}
+html[data-theme].belumMasuk,html.belumMasuk,html[data-theme].belumMasuk body,html.belumMasuk body{background:#071f4d !important;transition:none !important;min-height:100%}
+#masuk input[inputmode=numeric]{font-size:22px;letter-spacing:.3em}
 </style>
 <div id="masuk"><form id="mForm" autocomplete="on">
-  <div class="kpMerek"><span class="ik i-pin merek"></span><div><h1>Tracking Trip SUN</h1><p id="mSub">Masuk dengan akunmu</p></div></div>
+  <div class="kpMerek"><span class="ik i-pin merek"></span><div><h1>Aplikasi SUN</h1><p id="mSub">Masuk dengan username dan PIN</p></div></div>
   <div id="mLama"><label class="smL" for="mUser">Username</label><input class="smI" id="mUser" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
-  <label class="smL" for="mSandi">Sandi <small>(pertama kali: kode aktivasi)</small></label><input class="smI" id="mSandi" name="password" type="password" autocomplete="current-password" required></div>
-  <div id="mBaru" hidden><label class="smL" for="mSandi1">Buat sandi baru <small>(minimal 6 huruf/angka)</small></label><input class="smI" id="mSandi1" type="password" autocomplete="new-password">
-  <label class="smL" for="mSandi2">Ulangi sandi baru</label><input class="smI" id="mSandi2" type="password" autocomplete="new-password"></div>
-  <label class="smCek"><input type="checkbox" id="mLihat"> Tampilkan sandi</label>
+  <label class="smL" for="mSandi">PIN 4 angka <small>(pertama kali: PIN awal)</small></label><input class="smI" id="mSandi" name="password" inputmode="numeric" type="password" autocomplete="current-password" required></div>
+  <div id="mBaru" hidden><label class="smL" for="mSandi1">Buat PIN baru <small>(4 angka)</small></label><input class="smI" id="mSandi1" maxlength="4" inputmode="numeric" type="password" autocomplete="new-password">
+  <label class="smL" for="mSandi2">Ulangi PIN baru</label><input class="smI" id="mSandi2" maxlength="4" inputmode="numeric" type="password" autocomplete="new-password"></div>
+  <label class="smCek"><input type="checkbox" id="mLihat"> Tampilkan PIN</label>
   <p class="smSalah" id="mSalah" role="alert" hidden></p>
   <button class="smB u" id="mTombol" style="width:100%">Masuk</button>
-  <a id="mApk" hidden href="https://github.com/ciptaprima108-oss/tracking-trip-sun/releases/latest/download/TrackingTripSUN.apk" style="display:block;margin-top:14px;padding:12px;text-align:center;font:700 14px/1.4 var(--mono);color:var(--accent)">Unduh aplikasi Android</a>
+  <a id="mApk" hidden href="https://github.com/ciptaprima108-oss/tracking-trip-sun/releases/latest/download/AplikasiSUN.apk" style="display:block;margin-top:14px;padding:12px;text-align:center;font:700 14px/1.4 var(--mono);color:var(--accent)">Unduh aplikasi Android</a>
 </form></div>
 <script>
 (function(){
@@ -594,11 +597,11 @@ html.belumMasuk #masuk{position:fixed;inset:0;z-index:10000;display:grid;place-i
   function salah(p){ el('mSalah').hidden=!p; el('mSalah').textContent=p||''; }
   el('mForm').onsubmit=function(ev){
     ev.preventDefault(); salah('');
-    if(baru&&el('mSandi1').value!==el('mSandi2').value){ salah('Kedua sandi baru tidak sama.'); return; }
+    if(baru&&el('mSandi1').value!==el('mSandi2').value){ salah('Kedua PIN baru tidak sama.'); return; }
     var b=el('mTombol'), t=b.textContent; b.disabled=true; b.textContent='Sebentar…';
     google.script.run.withSuccessHandler(function(r){
       b.disabled=false; b.textContent=t;
-      if(r.perluSandiBaru){ baru=true; el('mLama').hidden=true; el('mBaru').hidden=false; el('mSub').textContent='Halo '+r.nama+', buat sandimu sendiri'; b.textContent='Simpan & masuk'; el('mSandi1').focus(); return; }
+      if(r.perluSandiBaru){ baru=true; el('mLama').hidden=true; el('mBaru').hidden=false; el('mSub').textContent='Halo '+r.nama+', buat PIN-mu sendiri'; b.textContent='Simpan & masuk'; el('mSandi1').focus(); return; }
       try{ localStorage.setItem('sunToken',r.token); localStorage.setItem('sunSaya',JSON.stringify(r.saya)); localStorage.removeItem('sunHalaman'); }catch(e){ salah('Browser ini memblokir penyimpanan, jadi tidak bisa tetap masuk.'); return; }
       location.reload();
     }).withFailureHandler(function(e){ b.disabled=false; b.textContent=t; salah(e.message); }).masuk(el('mUser').value.trim(),el('mSandi').value,baru?el('mSandi1').value:'');
@@ -609,7 +612,7 @@ html.belumMasuk #masuk{position:fixed;inset:0;z-index:10000;display:grid;place-i
 <div class="wrap">
   <div class="head">
     <div>
-      <div class="kpMerek"><span class="ik i-pin merek"></span><div><h1 id="halJudul">Tracking Trip SUN</h1>
+      <div class="kpMerek"><span class="ik i-pin merek"></span><div><h1 id="halJudul">Aplikasi SUN</h1>
       <div class="sub" id="halSub">Posisi unit, status hauling &amp; efektivitas dari GPS</div></div></div>
       <div class="halNav" role="tablist" aria-label="Pilih halaman"></div>
       <div class="kpTombol">
@@ -893,7 +896,7 @@ html[data-theme] .i-orang{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
     if(!lihat(h)) h='gps'; hal=h; window.sunHal=h; document.body.classList.toggle('halDash',h==='dash'); document.body.classList.toggle('halLain',h!=='gps');
     document.querySelectorAll('.halNav [data-hal]').forEach(function(b){ b.setAttribute('aria-selected',b.getAttribute('data-hal')===h); });
     ['rumah','pos','uj','kas','user'].forEach(function(k){ el('hal_'+k).style.display=k===h?'block':'none'; });
-    var rm=h==='rumah'; document.body.classList.toggle('halRumah',rm); el('halJudul').textContent=rm?salam()+', '+SAYA.nama:HAL[h][0]; el('halSub').textContent=rm?'Tracking Trip SUN · '+SAYA.peran:HAL[h][2]; try{ localStorage.setItem('sunHalaman',h); }catch(x){} window.scrollTo(0,0);
+    var rm=h==='rumah'; document.body.classList.toggle('halRumah',rm); el('halJudul').textContent=rm?salam()+', '+SAYA.nama:HAL[h][0]; el('halSub').textContent=rm?'Aplikasi SUN · '+SAYA.peran:HAL[h][2]; try{ localStorage.setItem('sunHalaman',h); }catch(x){} window.scrollTo(0,0);
     if(rm){ GB.rumah(); if(sudahSiap) isiRumah(); } else if(h==='dash') window.dsMuat(D.dash); else if(h==='gps'){ if(D.gps&&!dataTS){ var dg=D.gps; siapPustaka_(function(){ if(!dataTS) terimaGps_(dg); }); } if(sudahSiap) muat(); setTimeout(function(){ window.dispatchEvent(new Event('resize')); },60); } else { if(D[h]) GB[h](); ambil(h); }
   };
   var AMBIL={gps:function(){ return srv('getGpsData'); },dash:function(){ return srv('getDashboardSun',false); },pos:function(){ return srv('getPosKontrol'); },uj:function(){ return srv('getUj',bulan.uj); },kas:function(){ return srv('getKasbon',bulan.kas); },user:function(){ return srv('userDaftar'); }}, urut={};
@@ -938,17 +941,17 @@ html[data-theme] .i-orang{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
     S.dash=dl?(bl?bl.unit.reduce(function(s,u){return s+u.hari.reduce(function(x,y){return x+y;},0);},0)+' rit di '+bl.label:'Belum ada data ritase'):muat_('dash');
     S.pos=P?(buk.length?buk.length+' unit BD, '+(P.unit.length-buk.length)+' ready':'Semua '+P.unit.length+' unit ready'):muat_('pos');
     var hr=D.uj?D.uj.list.filter(function(x){return !x.batal&&x.tgl===D.uj.hariIni;}):[]; S.uj=D.uj?(hr.length?rp(hr.reduce(function(s,x){return s+x.nominal;},0))+' hari ini':'Belum ada UJ hari ini'):muat_('uj');
-    S.kas=K?(st('DIAJUKAN').length+st('DISETUJUI').length?(st('DIAJUKAN').length+st('DISETUJUI').length)+' ajuan berjalan':'Tidak ada yang menunggu'):muat_('kas'); S.user='Atur akun dan reset sandi';
+    S.kas=K?(st('DIAJUKAN').length+st('DISETUJUI').length?(st('DIAJUKAN').length+st('DISETUJUI').length)+' ajuan berjalan':'Tidak ada yang menunggu'):muat_('kas'); S.user='Atur akun dan reset PIN';
     var W={gps:'',dash:'hijau',pos:'merah',uj:'hijau',kas:'kuning',user:'abu'}, A={pos:buk.length,kas:a.length+b.length};
     w.innerHTML='<div class="brAtas"><section class="panel brSiap"><div class="j">Kesiapan unit <span>'+(P?(P.unit.length-buk.length)+' dari '+P.unit.length+' ready':muat_('pos'))+'</span></div>'+(P?'<div class="brBar">'+P.unit.map(function(u){ var t=bd(u); return '<button type="button" data-b="u:'+e(u)+'" class="'+(t?ST[t.status][1]:'')+'" aria-label="'+e(u)+(t?', BD, '+e(t.kerusakan):', ready')+'">'+e(u.replace(/^\D+/,'')||u)+'</button>'; }).join('')+'</div><div class="brKet"><span><i></i>Ready</span><span><i class="bd"></i>BD</span><span><i class="part"></i>Tunggu part</span></div>':'')+'</section>'+
       '<section class="panel"><h3><span class="ik i-daftar"></span>Perlu perhatian</h3>'+(kerja.length?kerja.map(function(k){ return '<button type="button" class="brP" data-b="'+e(k[0])+'"><span class="ik '+k[1]+'"></span><span><b>'+e(k[2])+'</b><small>'+e(k[3])+'</small></span></button>'; }).join(''):'<p class="cat" style="margin:0">'+(P&&K?'Tidak ada. Semua unit ready dan tidak ada kasbon yang menunggumu.':'Memuat…')+'</p>')+'</section></div>'+
       '<h2 class="brJ">Menu</h2><div class="brG">'+SAYA.halaman.slice(1).map(function(h){ return '<button type="button" class="brT" data-b="'+h+'"><span class="ik '+HAL[h][1]+' '+W[h]+'"></span>'+(A[h]?'<span class="ang">'+A[h]+'</span>':'')+'<b>'+(h==='gps'?'GPS Tracker':h==='user'?'Kelola User':HAL[h][0])+'</b><span class="s">'+e(S[h])+'</span></button>'; }).join('')+'</div>'+
-      '<section class="panel brAk"><span class="ik i-orang abu"></span><span><b>'+e(SAYA.nama)+'</b>'+e(SAYA.peran)+'</span><button type="button" class="smB" id="hSandi">Ganti sandi</button><button type="button" class="smB m" id="hKeluar">Keluar</button></section>';
+      '<section class="panel brAk"><span class="ik i-orang abu"></span><span><b>'+e(SAYA.nama)+'</b>'+e(SAYA.peran)+'</span><button type="button" class="smB" id="hSandi">Ganti PIN</button><button type="button" class="smB m" id="hKeluar">Keluar</button></section>';
     w.onclick=function(ev){ var q=ev.target.closest('[data-b]'); if(!q) return; q=q.getAttribute('data-b'); var t;
       if(q.indexOf('t:')===0) t=buk.filter(function(x){return x.id===q.slice(2);})[0]; else if(q.indexOf('u:')===0){ t=bd(q.slice(2)); if(!t){ bisa('posLapor')?lapor(q.slice(2)):window.halBuka('pos'); return; } }
       t?rincian(t):window.halBuka(q); };
     el('hKeluar').onclick=function(){ this.disabled=true; this.textContent='Keluar…'; var s=function(){ window.sunLupa(); location.reload(); }; srv('keluar').then(s,s); };
-    el('hSandi').onclick=function(){ form('Ganti sandi','<label class="smL" for="gs1">Sandi sekarang</label><input class="smI" id="gs1" name="lama" type="password" autocomplete="current-password" required><label class="smL" for="gs2">Sandi baru <small>(minimal 6)</small></label><input class="smI" id="gs2" name="baru" type="password" autocomplete="new-password" minlength="6" required>',['Simpan sandi'],function(d){ return srv('gantiSandi',d.lama,d.baru); },'Sandi sudah diganti. HP lain yang memakai akunmu harus masuk ulang.'); };
+    el('hSandi').onclick=function(){ form('Ganti PIN','<label class="smL" for="gs1">PIN sekarang</label><input class="smI" id="gs1" name="lama" inputmode="numeric" type="password" autocomplete="current-password" required><label class="smL" for="gs2">PIN baru <small>(4 angka)</small></label><input class="smI" id="gs2" name="baru" inputmode="numeric" type="password" autocomplete="new-password" maxlength="4" pattern="[0-9]{4}" required>',['Simpan PIN'],function(d){ return srv('gantiSandi',d.lama,d.baru); },'PIN sudah diganti. HP lain yang memakai akunmu harus masuk ulang.'); };
   };
   GB.pos=function(){
     var P=D.pos, w=el('hal_pos'), buk=P.tiket.filter(function(t){return t.buka;}), sel=P.tiket.filter(function(t){return !t.buka;}), bl=P.kini.slice(0,7), o=bdBulan(bl), tot=Object.keys(o).reduce(function(s,k){return s+o[k].ms;},0), lp=bisa('posLapor');
@@ -1027,12 +1030,12 @@ html[data-theme] .i-orang{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 
   GB.user=function(){
     var w=el('hal_user'), PR=[['MANAGER','Manager'],['ADMIN','Admin'],['FOREMAN','Foreman Hauling']].concat(SAYA.peran==='Admin Utama'?[['UTAMA','Admin Utama']]:[]);
-    w.innerHTML='<div class="panel"><h3><span class="ik i-orang"></span>Daftar user</h3><p class="cat">Kode aktivasi dipakai sekali untuk masuk pertama, lalu orangnya membuat sandi sendiri. Kirim kode hanya ke orangnya.</p>'+D.user.map(function(u){ return '<div class="kbK"><div class="j"><span>'+e(u.nama)+' <span class="muted">'+e(u.username)+'</span></span><span class="smS '+(u.aktif?'':'abu')+'">'+(u.aktif?'Aktif':'Nonaktif')+'</span></div><div>'+e(u.peran)+'</div>'+(u.kode?'<div>Kode aktivasi: <b style="letter-spacing:.06em;user-select:all">'+e(u.kode)+'</b></div>':'')+'<div class="d">'+(u.masuk?'Terakhir masuk '+wkt(u.masuk):'Belum pernah masuk')+'</div>'+(u.saya||!u.atur?'':'<div class="smBr">'+(u.kode?'':'<button type="button" class="smB" data-r="'+e(u.username)+'">Reset sandi</button>')+'<button type="button" class="smB '+(u.aktif?'m':'')+'" data-n="'+e(u.username)+'">'+(u.aktif?'Nonaktifkan':'Aktifkan')+'</button></div>')+'</div>'; }).join('')+'<div class="smBr"><button type="button" class="smB u" id="usT">Tambah user</button></div></div>';
+    w.innerHTML='<div class="panel"><h3><span class="ik i-orang"></span>Daftar user</h3><p class="cat">PIN awal dipakai sekali untuk masuk pertama, lalu orangnya membuat PIN sendiri. Kirim PIN awal hanya ke orangnya.</p>'+D.user.map(function(u){ return '<div class="kbK"><div class="j"><span>'+e(u.nama)+' <span class="muted">'+e(u.username)+'</span></span><span class="smS '+(u.aktif?'':'abu')+'">'+(u.aktif?'Aktif':'Nonaktif')+'</span></div><div>'+e(u.peran)+'</div>'+(u.kode?'<div>PIN awal: <b style="letter-spacing:.06em;user-select:all">'+e(u.kode)+'</b></div>':'')+'<div class="d">'+(u.masuk?'Terakhir masuk '+wkt(u.masuk):'Belum pernah masuk')+'</div>'+(u.saya||!u.atur?'':'<div class="smBr">'+(u.kode?'':'<button type="button" class="smB" data-r="'+e(u.username)+'">Reset PIN</button>')+'<button type="button" class="smB '+(u.aktif?'m':'')+'" data-n="'+e(u.username)+'">'+(u.aktif?'Nonaktifkan':'Aktifkan')+'</button></div>')+'</div>'; }).join('')+'<div class="smBr"><button type="button" class="smB u" id="usT">Tambah user</button></div></div>';
     var pakai=function(d){ D.user=d; GB.user(); return d; };
-    el('usT').onclick=function(){ form('Tambah user','<label class="smL" for="us1">Nama</label><input class="smI" id="us1" name="nama" maxlength="60" required><label class="smL" for="us2">Username <small>(huruf kecil, tanpa spasi)</small></label><input class="smI" id="us2" name="username" maxlength="20" autocapitalize="none" required><label class="smL" for="us3">Peran</label><select class="smI" id="us3" name="peran">'+PR.map(function(p){ return '<option value="'+p[0]+'">'+p[1]+'</option>'; }).join('')+'</select>',['Tambah user'],function(d){ return srv('userTambah',d).then(pakai); },'User ditambahkan, kodenya ada di daftar.'); };
+    el('usT').onclick=function(){ form('Tambah user','<label class="smL" for="us1">Nama</label><input class="smI" id="us1" name="nama" maxlength="60" required><label class="smL" for="us2">Username <small>(huruf kecil, tanpa spasi)</small></label><input class="smI" id="us2" name="username" maxlength="20" autocapitalize="none" required><label class="smL" for="us3">Peran</label><select class="smI" id="us3" name="peran">'+PR.map(function(p){ return '<option value="'+p[0]+'">'+p[1]+'</option>'; }).join('')+'</select>',['Tambah user'],function(d){ return srv('userTambah',d).then(pakai); },'User ditambahkan, PIN awalnya ada di daftar.'); };
     w.onclick=function(ev){ var r=ev.target.closest('[data-r]'), s=ev.target.closest('[data-n]'), un=(r||s)&&(r||s).getAttribute(r?'data-r':'data-n'), u=un&&D.user.filter(function(x){return x.username===un;})[0]; if(!u) return;
-      if(r) form('Reset sandi '+u.nama,'<p class="cat" style="margin-top:8px">Sandi lamanya mati, semua HP-nya keluar, dan kode aktivasi baru dibuat.</p>',['Reset sandi','m'],function(){ return srv('userReset',un).then(pakai); },'Kode baru sudah dibuat.');
-      else form((u.aktif?'Nonaktifkan ':'Aktifkan ')+u.nama,'<p class="cat" style="margin-top:8px">'+(u.aktif?'Orang ini langsung keluar dan tidak bisa masuk lagi sampai diaktifkan.':'Orang ini bisa masuk lagi dengan sandinya.')+'</p>',[u.aktif?'Nonaktifkan':'Aktifkan',u.aktif?'m':'u'],function(){ return srv('userAktif',un,!u.aktif).then(pakai); }); };
+      if(r) form('Reset PIN '+u.nama,'<p class="cat" style="margin-top:8px">PIN lamanya mati, semua HP-nya keluar, dan PIN awal baru dibuat.</p>',['Reset PIN','m'],function(){ return srv('userReset',un).then(pakai); },'PIN awal baru sudah dibuat.');
+      else form((u.aktif?'Nonaktifkan ':'Aktifkan ')+u.nama,'<p class="cat" style="margin-top:8px">'+(u.aktif?'Orang ini langsung keluar dan tidak bisa masuk lagi sampai diaktifkan.':'Orang ini bisa masuk lagi dengan PIN-nya.')+'</p>',[u.aktif?'Nonaktifkan':'Aktifkan',u.aktif?'m':'u'],function(){ return srv('userAktif',un,!u.aktif).then(pakai); }); };
   };
 
   /* ---- mulai */
@@ -1404,7 +1407,7 @@ html[data-theme] .i-orang{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
     doc.setFillColor(14,116,144); doc.rect(W*0.55,0,W*0.45,84,'F');
     doc.setFillColor(29,78,216); doc.rect(W*0.86,0,W*0.14,84,'F');
     doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(19); doc.text('RINGKASAN TRACKING GPS',M,36);
-    doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.text('Ritase, durasi muat-bongkar & kilometer unit hauling - Tracking Trip SUN',M,54);
+    doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.text('Ritase, durasi muat-bongkar & kilometer unit hauling - Aplikasi SUN',M,54);
     doc.setFontSize(9.5); doc.text('Periode: '+periode+'  (1 hari = '+jj+' - '+jj+' besoknya)',M,70);
     doc.setFontSize(9); doc.text('Dicetak '+(d.updated||''),W-M,70,{align:'right'});
     y=102;
@@ -3823,7 +3826,7 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden&&_g
 </style>
 <div id="tvShow">
   <div id="tvHead">
-    <div class="lg"><b>Tracking Trip SUN</b> · LIVE ARENA<small id="tvHeadKet">Hauling batu bara · pantauan langsung</small></div>
+    <div class="lg"><b>Aplikasi SUN</b> · LIVE ARENA<small id="tvHeadKet">Hauling batu bara · pantauan langsung</small></div>
     <div class="st" id="tvStat"></div>
     <div class="live"><i></i>LIVE</div>
     <div class="jam"><span id="tvJam">--.--.--</span><small id="tvTgl"></small></div>

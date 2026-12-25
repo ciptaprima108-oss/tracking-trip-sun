@@ -1,6 +1,6 @@
 {
- "name": "Tracking Trip SUN",
- "short_name": "Trip SUN",
+ "name": "Aplikasi SUN",
+ "short_name": "Aplikasi SUN",
  "description": "Posisi unit, ritase & KM dari GPS",
  "start_url": "./",
  "scope": "./",
