@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-app="sun-3.2">
+<html lang="id" data-app="sun-3.3">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Aplikasi SUN">
+<meta name="apple-mobile-web-app-title" content="PT SUN">
 <link rel="apple-touch-icon" href="ikon/ikon-180.png">
 <link rel="icon" type="image/png" href="ikon/ikon-192.png">
 <script>
@@ -26,7 +26,7 @@ window.RD_API="https://script.google.com/macros/s/AKfycbxKY8EPFJeMGHpiWwR7lwMCrh
   window.sunLupa=function(){ token=null; try{ localStorage.removeItem('sunToken'); localStorage.removeItem('sunSaya'); Object.keys(localStorage).forEach(function(k){ if(k.indexOf('sunC_')===0) localStorage.removeItem(k); }); }catch(e){} };
   function kirim(f,a,ok,gagal,ke){
     if(document.documentElement.classList.contains('belumMasuk')&&f!=='masuk') return; /* belum login: jangan minta data */
-    if(!window.RD_API){ setTimeout(function(){ gagal&&gagal(new Error('Server Aplikasi SUN belum dipasang')); },0); return; }
+    if(!window.RD_API){ setTimeout(function(){ gagal&&gagal(new Error('Server PT SUN belum dipasang')); },0); return; }
     fetch(window.RD_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({f:f,a:a,t:f==='masuk'?'':token}),redirect:'follow'})
       .then(function(r){ if(!r.ok) throw new Error('Server menjawab '+r.status); return r.json(); })
       .then(function(j){ if(j&&j.ok){ sudah[f]=1; simpan(f,a,j.r); ok&&ok(j.r); } else if(j&&j.masuk){ if(token){ window.sunLupa(); location.reload(); } } else { gagal&&gagal(new Error((j&&j.galat)||'Server tidak menjawab')); } },
@@ -45,7 +45,7 @@ window.RD_API="https://script.google.com/macros/s/AKfycbxKY8EPFJeMGHpiWwR7lwMCrh
   if('serviceWorker' in navigator&&location.protocol==='https:') addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
 })();
 </script>
-<title>Aplikasi SUN</title>
+<title>PT SUN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
@@ -578,7 +578,7 @@ html[data-theme].belumMasuk,html.belumMasuk,html[data-theme].belumMasuk body,htm
 #masuk input[inputmode=numeric]{font-size:22px;letter-spacing:.3em}
 </style>
 <div id="masuk"><svg class="prM" viewBox="0 0 120 200" aria-hidden="true"><defs><linearGradient id="m1g" x1="0" x2="1"><stop offset="0" stop-color="#f2dca6"/><stop offset=".5" stop-color="#c79a4b"/><stop offset="1" stop-color="#6f4f1b"/></linearGradient><pattern id="m1k" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0L6 6M6 0L0 6" stroke="#0f1b3c" stroke-width=".9"/></pattern></defs><g fill="url(#m1g)"><path d="M58.7 14C58 50 55.500 80 51 104H69C64.500 80 62 50 61.300 14Z"/><path d="M49.500 108H57L50.500 142H38.500C43.500 131 47 119 49.500 108ZM70.500 108H63L69.500 142H81.500C76.500 131 73 119 70.500 108Z"/><path d="M36 147H50C46 166 38 184 30.500 198H10C22 184 31 166 36 147ZM84 147H70C74 166 82 184 89.500 198H110C98 184 89 166 84 147Z"/><path d="M59.500 2h1v12h-1zM57.500 12h5v3h-5zM46.500 103.500h27v5h-27zM34 141.500h52v6H34z"/><path d="M41 172C44 156 51 149.500 60 149.500S76 156 79 172L76.500 173C73 159 67.500 152.500 60 152.500S47 159 43.500 173Z"/></g><g fill="url(#m1k)"><path d="M58.7 14C58 50 55.500 80 51 104H69C64.500 80 62 50 61.300 14Z"/><path d="M49.500 108H57L50.500 142H38.500C43.500 131 47 119 49.500 108ZM70.500 108H63L69.500 142H81.500C76.500 131 73 119 70.500 108Z"/><path d="M36 147H50C46 166 38 184 30.500 198H10C22 184 31 166 36 147ZM84 147H70C74 166 82 184 89.500 198H110C98 184 89 166 84 147Z"/></g><circle cx="60" cy="20" r="1.7" style="animation-delay:0s"/><circle cx="59" cy="40" r="1.7" style="animation-delay:0.5833333333333334s"/><circle cx="61.5" cy="58" r="1.7" style="animation-delay:0.25s"/><circle cx="57" cy="76" r="1.7" style="animation-delay:0.8333333333333334s"/><circle cx="63" cy="90" r="1.7" style="animation-delay:0.5s"/><circle cx="52" cy="106" r="1.7" style="animation-delay:0.16666666666666666s"/><circle cx="68" cy="106" r="1.7" style="animation-delay:0.75s"/><circle cx="47" cy="124" r="1.7" style="animation-delay:0.4166666666666667s"/><circle cx="74" cy="128" r="1.7" style="animation-delay:0.08333333333333333s"/><circle cx="38" cy="144" r="1.7" style="animation-delay:0.6666666666666666s"/><circle cx="60" cy="144" r="1.7" style="animation-delay:0.3333333333333333s"/><circle cx="82" cy="144" r="1.7" style="animation-delay:0s"/><circle cx="31" cy="166" r="1.7" style="animation-delay:0.5833333333333334s"/><circle cx="89" cy="166" r="1.7" style="animation-delay:0.25s"/><circle cx="22" cy="186" r="1.7" style="animation-delay:0.8333333333333334s"/><circle cx="98" cy="186" r="1.7" style="animation-delay:0.5s"/><circle cx="56" cy="98" r="1.7" style="animation-delay:0.16666666666666666s"/><circle cx="64" cy="72" r="1.7" style="animation-delay:0.75s"/></svg><form id="mForm" autocomplete="on">
-  <div class="kpMerek"><span class="ik i-pin merek"></span><div><h1>Aplikasi SUN</h1><p id="mSub">Masuk dengan username dan PIN</p></div></div>
+  <div class="kpMerek"><img class="lgSun" src="ikon/logo.png" alt="Logo PT Sahabat Unggul Nusantara" width="76" height="76"><div><h1>PT SUN</h1><p id="mSub">Masuk dengan username dan PIN</p></div></div>
   <div id="mLama"><label class="smL" for="mUser">Username</label><input class="smI" id="mUser" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
   <label class="smL" for="mSandi">PIN 4 angka <small>(pertama kali: PIN awal)</small></label><input class="smI" id="mSandi" name="password" inputmode="numeric" type="password" autocomplete="current-password" required></div>
   <div id="mBaru" hidden><label class="smL" for="mSandi1">Buat PIN baru <small>(4 angka)</small></label><input class="smI" id="mSandi1" maxlength="4" inputmode="numeric" type="password" autocomplete="new-password">
@@ -586,7 +586,7 @@ html[data-theme].belumMasuk,html.belumMasuk,html[data-theme].belumMasuk body,htm
   <label class="smCek"><input type="checkbox" id="mLihat"> Tampilkan PIN</label>
   <p class="smSalah" id="mSalah" role="alert" hidden></p>
   <button class="smB u" id="mTombol" style="width:100%">Masuk</button>
-  <a id="mApk" hidden href="https://github.com/ciptaprima108-oss/tracking-trip-sun/releases/download/v1.2/AplikasiSUN.apk" style="display:block;margin-top:14px;padding:12px;text-align:center;font:700 14px/1.4 var(--mono);color:var(--accent)">Unduh aplikasi Android</a>
+  <a id="mApk" hidden href="https://github.com/ciptaprima108-oss/tracking-trip-sun/releases/download/v1.3/PT-SUN.apk" style="display:block;margin-top:14px;padding:12px;text-align:center;font:700 14px/1.4 var(--mono);color:var(--accent)">Unduh aplikasi Android</a>
 </form></div>
 <script>
 (function(){
@@ -612,7 +612,7 @@ html[data-theme].belumMasuk,html.belumMasuk,html[data-theme].belumMasuk body,htm
 <div class="wrap">
   <div class="head">
     <div>
-      <div class="kpMerek"><button type="button" id="kpBalik" aria-label="Kembali ke Beranda"></button><span class="ik i-pin merek"></span><div><h1 id="halJudul">Aplikasi SUN</h1>
+      <div class="kpMerek"><button type="button" id="kpBalik" aria-label="Kembali ke Beranda"></button><img class="lgSun" src="ikon/logo.png" alt="" width="60" height="60"><div><h1 id="halJudul">PT SUN</h1>
       <div class="sub" id="halSub">Posisi unit, status hauling &amp; efektivitas dari GPS</div></div></div>
       <div class="halNav" role="tablist" aria-label="Pilih halaman"></div>
       <div class="kpTombol">
@@ -942,6 +942,7 @@ html[data-theme] .head h1{font-family:var(--judul);font-weight:700;letter-spacin
 html[data-theme] .head .sub,html[data-theme] .head .upd{color:#e6dcc4}
 html[data-theme] #kpAkun{border:0;background:linear-gradient(180deg,var(--kuning1),var(--kuning2));color:#2a1d05;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 -3px 0 rgba(80,52,8,.35) inset,0 6px 12px -4px rgba(0,5,25,.7)}
 .prM{display:none;position:absolute;z-index:-2;overflow:visible;pointer-events:none}
+.lgSun{flex:none;width:60px;height:60px;border-radius:50%;filter:drop-shadow(0 5px 8px rgba(0,5,25,.45))}#masuk .lgSun{width:76px;height:76px;filter:drop-shadow(0 5px 8px rgba(0,5,25,.25))}html.app body:not(.halRumah) .head .lgSun{display:none}@media(max-width:759px){.head .lgSun{display:none}}
 html[data-theme] #kpSegar{position:relative;z-index:1;order:2;display:none;place-items:center;flex:none;width:46px;height:46px;margin-right:10px;padding:0;border:0;border-radius:50%;background:linear-gradient(180deg,#33528f,#182c5e);color:#f3dca6;box-shadow:0 0 0 1.5px var(--kuning1) inset,0 -3px 0 rgba(0,5,25,.4) inset,0 6px 12px -4px rgba(0,5,25,.7);cursor:pointer;transition:transform .12s}
 html.sunMasuk #kpSegar{display:grid}#kpSegar:active{transform:translateY(2px) scale(.96)}#kpSegar:focus-visible{outline:3px solid #fff;outline-offset:2px}#kpSegar svg{display:block}#kpSegar[aria-busy=true] svg{animation:kpPutar .8s linear infinite}@keyframes kpPutar{to{transform:rotate(360deg)}}
 html.app[data-theme] body:not(.halRumah) #kpSegar{width:38px;height:38px;margin-right:8px}html:not(.app) #kpSegar{position:absolute !important;top:22px;right:62px}
@@ -2048,7 +2049,7 @@ html[data-theme] .toast::before{content:"";position:absolute;left:20px;top:50%;w
     doc.setFillColor(14,116,144); doc.rect(W*0.55,0,W*0.45,84,'F');
     doc.setFillColor(29,78,216); doc.rect(W*0.86,0,W*0.14,84,'F');
     doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(19); doc.text('RINGKASAN TRACKING GPS',M,36);
-    doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.text('Ritase, durasi muat-bongkar & kilometer unit hauling - Aplikasi SUN',M,54);
+    doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.text('Ritase, durasi muat-bongkar & kilometer unit hauling - PT SUN',M,54);
     doc.setFontSize(9.5); doc.text('Periode: '+periode+'  (1 hari = '+jj+' - '+jj+' besoknya)',M,70);
     doc.setFontSize(9); doc.text('Dicetak '+(d.updated||''),W-M,70,{align:'right'});
     y=102;
@@ -4467,7 +4468,7 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden&&_g
 </style>
 <div id="tvShow">
   <div id="tvHead">
-    <div class="lg"><b>Aplikasi SUN</b> · LIVE ARENA<small id="tvHeadKet">Hauling batu bara · pantauan langsung</small></div>
+    <div class="lg"><b>PT SUN</b> · LIVE ARENA<small id="tvHeadKet">Hauling batu bara · pantauan langsung</small></div>
     <div class="st" id="tvStat"></div>
     <div class="live"><i></i>LIVE</div>
     <div class="jam"><span id="tvJam">--.--.--</span><small id="tvTgl"></small></div>

@@ -1,6 +1,6 @@
 {
- "name": "Aplikasi SUN",
- "short_name": "Aplikasi SUN",
+ "name": "PT SUN",
+ "short_name": "PT SUN",
  "description": "Posisi unit, ritase & KM dari GPS",
  "start_url": "./",
  "scope": "./",
