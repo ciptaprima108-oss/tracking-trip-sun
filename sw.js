@@ -1,4 +1,4 @@
-var C='tracking-trip-sun-my463xo8';
+var C='tracking-trip-sun-my47ch9v';
 var B='sun-baca-1'; // pembaca angka DO: berkas besar dan tidak berubah, sekali unduh lalu dari HP
 self.addEventListener('install',function(e){ self.skipWaiting(); e.waitUntil(caches.open(C).then(function(c){ return c.addAll(['./','index.html','manifest.webmanifest','ikon/ikon-192.png','ikon/logo.png']); })); });
 self.addEventListener('activate',function(e){ e.waitUntil(caches.keys().then(function(k){ return Promise.all(k.filter(function(x){ return x!==C&&x!==B; }).map(function(x){ return caches.delete(x); })); }).then(function(){ return caches.open(B); }).then(function(c){ return c.keys().then(function(k){ return Promise.all(k.filter(function(q){ return /\/(cari|baca)\.onnx$/.test(q.url); }).map(function(q){ return c.delete(q); })); }); /* model lama 15 MB */ }).then(function(){ return self.clients.claim(); })); });
