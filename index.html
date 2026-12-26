@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-app="sun-7.1">
+<html lang="id" data-app="sun-7.2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1306,6 +1306,7 @@ html[data-theme] :is(.apM,.brP,.akB,.frKs) .ik:not(.polos):not(.merek){filter:dr
 html[data-theme] .mdoL .smB.u{flex:none;width:auto;min-width:0;min-height:44px;margin:0;padding:0 14px;font-size:14.5px}
 @media (prefers-reduced-motion:reduce){.mdoP{transition:none}}
 .mdoA{margin:2px 0 0;color:var(--muted);font:500 13.5px/1.4 var(--mono)}.mdoN em{color:var(--muted);font-style:normal;font-weight:600}.mdoK{display:block;margin-top:2px}.mdoK i{display:block;color:var(--muted);font:500 13.5px/1.45 var(--mono);font-style:normal}.mdoN .mdoK b{display:inline;color:#9a6300;font-size:13.5px}html[data-theme="dark"] .mdoN .mdoK b{color:#f0b84f}.mdoU{padding:9px 0}
+.mdoN .mdoK b{white-space:nowrap}
 </style>
 <script id="tigaJs">
 /* Semua export lewat sini. HP: lembar bagikan bawaan (Simpan ke File, WhatsApp, cetak), bukan halaman browser. APK dan laptop: berkas langsung terunduh. */
@@ -1730,10 +1731,10 @@ html[data-theme] .mdoL .smB.u{flex:none;width:auto;min-width:0;min-height:44px;m
   function tungguDo(L,U){ var G={}; L.forEach(function(x){ (G[x.unit]=G[x.unit]||[]).push(x); });
     var tb=function(x){ return U.adaTarif.indexOf(x.rute)>=0?'<button type="button" class="smB u" data-o="'+x.id+'" aria-label="Input DO '+e(x.unit)+', UJ '+wkt(x.tgl)+'">Input DO</button>':'<small>Tarif belum ada</small>'; };
     var rit=function(x){ var s=ritKe(x,U.list).replace(/<[^>]*>/g,'').replace(', sekali UJ',''); return s?', '+s.toLowerCase():''; };
-    /* ringkasan di baris depan: per tanggal dan rute, rit ke berapa yang belum ada DO-nya */
-    var kur=function(S){ var K=[], M={}; S.forEach(function(x){ var k=x.tgl+'|'+x.rute+'|'+(x.grup||''), m=/Rit (\d+)/.exec(ritKe(x,U.list)); if(!M[k]) K.push(M[k]={x:x,r:[],n:0}); M[k].n++; if(m) M[k].r.push(Number(m[1])); });
-      return '<span class="mdoK">'+K.map(function(o){ return '<i>'+wkt(o.x.tgl)+', '+e(o.x.rute)+': <b>'+(o.r.length?'rit ke-'+o.r.sort(function(a,b){ return a-b; }).join(', ke-'):o.n+' rit')+'</b></i>'; }).join('')+'</span>'; };
-    return '<p class="mdoA">Rit yang belum ada DO-nya, per unit</p><div class="mdoL">'+Object.keys(G).sort(function(a,b){ return a.localeCompare(b,'id',{numeric:true}); }).map(function(u){ var S=G[u].slice().sort(function(a,b){ return a.tgl<b.tgl?-1:a.tgl>b.tgl?1:a.id<b.id?-1:1; }), N=[]; S.forEach(function(x){ if(N.indexOf(x.driver)<0) N.push(x.driver); });
+    /* baris depan: UJ mana saja yang belum ada DO-nya, satu UJ satu baris (UJ beberapa rit tetap satu). Angkanya = rit yang DO-nya masih harus diinput; "lagi" = sebagian sudah masuk */
+    var ujK=function(S){ var K=[], M={}; S.forEach(function(x){ var k=x.grup||x.id, m=/dari (\d+)/.exec(ritKe(x,U.list)); if(!M[k]) K.push(M[k]={x:x,n:0,j:m?Number(m[1]):1,r:[]}); M[k].n++; if(M[k].r.indexOf(x.rute)<0) M[k].r.push(x.rute); }); return K; };
+    var kur=function(S){ return '<span class="mdoK">'+ujK(S).map(function(o){ return '<i>UJ '+wkt(o.x.tgl)+', '+e(o.r.join(' + '))+': <b>'+o.n+' rit'+(o.n<o.j?' lagi':'')+'</b></i>'; }).join('')+'</span>'; };
+    return '<p class="mdoA">UJ yang belum ada DO-nya, dan berapa rit yang harus diinput</p><div class="mdoL">'+Object.keys(G).sort(function(a,b){ return a.localeCompare(b,'id',{numeric:true}); }).map(function(u){ var S=G[u].slice().sort(function(a,b){ return a.tgl<b.tgl?-1:a.tgl>b.tgl?1:a.id<b.id?-1:1; }), N=[]; S.forEach(function(x){ if(N.indexOf(x.driver)<0) N.push(x.driver); });
       if(S.length===1) return '<div class="mdoU"><span class="mdoN"><b>'+e(u)+' <em>'+e(N[0])+'</em></b>'+kur(S)+'</span>'+tb(S[0])+'</div>';
       return '<details data-td="'+e(u)+'"'+(tdBuka[u]?' open':'')+'><summary class="mdoU"><span class="mdoN"><b>'+e(u)+' <em>'+e(N.join(', '))+'</em></b>'+kur(S)+'</span><span class="mdoJ">'+S.length+' rit</span><svg class="mdoP" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>'+S.map(function(x){ return '<div class="mdoR"><span class="mdoN"><b>'+wkt(x.tgl)+rit(x)+'</b><small>'+(N.length>1?e(x.driver)+', ':'')+e(x.rute)+', <span style="white-space:nowrap">'+rp(x.nominal)+'</span></small></span>'+tb(x)+'</div>'; }).join('')+'</details>'; }).join('')+'</div>'; }
   GB.uj=function(){
