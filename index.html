@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-app="sun-6.8">
+<html lang="id" data-app="sun-6.9">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -36,7 +36,7 @@ window.RD_API="https://script.google.com/macros/s/AKfycbxKY8EPFJeMGHpiWwR7lwMCrh
     no=no||Date.now().toString(36)+Math.random().toString(36).slice(2,10); /* nomor kiriman: dikirim ulang dengan nomor sama, server tidak menjalankannya dua kali */
     if(document.documentElement.classList.contains('belumMasuk')&&f!=='masuk') return; /* belum login: jangan minta data */
     if(!window.RD_API){ setTimeout(function(){ gagal&&gagal(new Error('Server PT SUN belum dipasang')); },0); return; }
-    fetch(window.RD_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({f:f,a:a,i:no,t:f==='masuk'?'':token}),redirect:'follow'})
+    fetch(window.RD_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({f:f,a:a,i:no,t:f==='masuk'?'':token}),redirect:'follow',keepalive:f==='forumKabari'})
       .then(function(r){ if(!r.ok) throw new Error('Server menjawab '+r.status); return r.json(); })
       .then(function(j){ if(j&&j.ok){ sudah[f]=1; simpan(f,a,j.r); ok&&ok(j.r); if(lama&&window.sunBaru) window.sunBaru(f,j.r); } else if(j&&j.masuk){ if(token){ window.sunLupa(); location.reload(); } } else { gagal&&gagal(new Error((j&&j.galat)||'Server tidak menjawab')); } },
         function(e){ var pinBaru=f==='masuk'&&a[2]; if(ke<2&&navigator.onLine!==false&&!pinBaru){ setTimeout(function(){ kirim(f,a,ok,gagal,ke+1,no,lama); },1500*(ke+1)); return; }
@@ -1182,6 +1182,7 @@ html.app .halNav.bawah button{order:var(--u,9)}
 .frTag{color:var(--accent);font-weight:800}.frTag.ku{padding:1px 5px;border-radius:6px;background:#c98608;color:#14100a}
 .frG p b{font-weight:800}.frG p em{font-style:italic}.frG p s{text-decoration:line-through}.frG p code{padding:1px 4px;border-radius:5px;background:rgba(120,140,200,.2);font:500 14.5px/1.4 ui-monospace,Menlo,Consolas,monospace}.frG p q{display:inline-block;padding-left:9px;border-left:3px solid var(--accent);quotes:none;color:var(--muted)}
 #vrB{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top));z-index:99990;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 28px);min-height:46px;padding:0 18px;border:1px solid #e9b04a;border-radius:23px;background:#14235c;color:#fff;font:700 14.5px/1.25 var(--mono);box-shadow:0 12px 26px -10px rgba(0,0,0,.65);cursor:pointer}
+.frCk{width:16px;height:16px;margin-left:3px;fill:none;stroke:currentColor;stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round}
 /*forum css]*/
 </style>
 <script id="gardaJs">
@@ -2330,6 +2331,8 @@ html[data-theme] :is(.apM,.brP,.akB,.frKs) .ik:not(.polos):not(.merek){filter:dr
     return frGaya(t).replace(/^&gt; ?(.+)$/gm,'<q>$1</q>').replace(/\uE000(\d+)\uE001/g,function(_,i){ return S[i]; }); }
   function frCari(id){ return FR.list.filter(function(x){ return x.id===id; })[0]||FR.kutip[id]; }
   function frGel(s){ var g=String(s).split(':')[1]||''; if(!g) g='2343234323432343234323432343'; return g.split('').map(function(c){ return '<i style="height:'+(12+Number(c)*9.700)+'%"></i>'; }).join(''); }
+  /* jam pesan; pesan sendiri ditambah tanda: jam kecil = sedang dikirim, centang = sudah tersimpan di server */
+  function frJam(x,aku){ var j=x.w.slice(11).replace(':','.'), kirim=x.k&&!x.jadi; return !aku||x.h?j:j+'<svg class="frCk" viewBox="0 0 24 24" role="img" aria-label="'+(kirim?'Sedang dikirim':'Terkirim')+'">'+(kirim?'<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>':'<path d="M5 12.500l4.500 4.500L19 7.500"/>')+'</svg>'; }
   function frSatu(x,samb){ var aku=x.u===SAYA.username, id=x.id||x.k, o=frO(x.u), q=x.b&&!x.h?frCari(x.b):null;
     return '<div class="frP'+(aku?' aku':'')+(samb?' samb':'')+(x.gagal?' gagal':'')+'" data-id="'+id+'">'+(aku?'':'<button type="button" class="frA" data-u="'+e(x.u)+'" aria-label="Profil '+e(o.n)+'"'+(samb?' tabindex="-1"':'')+'>'+(samb?'':frAv(x.u))+'</button>')+'<div class="frG">'+
       (aku||samb?'':'<button type="button" class="frN" data-u="'+e(x.u)+'"><b>'+e(o.n)+'</b> <span>'+e(o.p)+'</span></button>')+
@@ -2337,7 +2340,7 @@ html[data-theme] :is(.apM,.brP,.akB,.frKs) .ik:not(.polos):not(.merek){filter:dr
       (x.h?'<p class="frHps">Pesan ini dihapus</p>':'')+
       (x.f?'<button type="button" class="frF" data-f="'+id+'" data-muat="'+id+'" aria-label="Buka foto">'+(frB[id]?'<img alt="Foto dari '+e(o.n)+'" src="'+e(frB[id])+'">':'<span class="apG"></span>')+'</button>':'')+
       (x.s?'<div class="frS" data-s="'+id+'" data-muat="'+id+'"><button type="button" class="frPl" aria-label="Putar pesan suara">'+svg(IK.main,1)+'</button><div class="frGl">'+frGel(x.s)+'</div><span class="frDt">'+frDtk(parseInt(x.s,10))+'</span><button type="button" class="frLj" aria-label="Kecepatan putar">'+frLaju+'x</button></div>':'')+
-      (x.t?'<p>'+frTulis(x.t)+'</p>':'')+'<div class="frW">'+(x.k?x.gagal?'<button type="button" data-ulang="'+x.k+'">Belum terkirim. Coba lagi</button><button type="button" data-lepas="'+x.k+'">Buang</button>':'Mengirim…':x.w.slice(11).replace(':','.'))+(x.k||x.h?'':'<button type="button" class="frX" data-m="'+id+'" aria-label="Pilihan pesan">'+svg(IK.titik)+'</button>')+'</div></div></div>'; }
+      (x.t?'<p>'+frTulis(x.t)+'</p>':'')+'<div class="frW">'+(x.gagal?'<button type="button" data-ulang="'+x.k+'">Belum terkirim. Coba lagi</button><button type="button" data-lepas="'+x.k+'">Buang</button>':frJam(x,aku))+(x.k||x.h?'':'<button type="button" class="frX" data-m="'+id+'" aria-label="Pilihan pesan">'+svg(IK.titik)+'</button>')+'</div></div></div>'; }
   function frBawah(){ var w=el('frL'); return !w||w.scrollHeight-w.scrollTop-w.clientHeight<90; }
   function frKeBawah(){ var w=el('frL'); w.scrollTop=w.scrollHeight; el('frBw').hidden=true; frPosisi=FR.n; }
   function frIsi(paksa){ var w=el('frL'), ikut=paksa||frBawah(), top=w.scrollTop, h='', hari='', u='', t=0;
@@ -2380,8 +2383,8 @@ html[data-theme] :is(.apM,.brP,.akB,.frKs) .ik:not(.polos):not(.merek){filter:dr
   function rkGambar(){ var f=el('frT'); if(!f) return; f.classList.toggle('rk',!!RK); f.classList.toggle('kunci',!!RK&&!RK.tahan); if(RK){ if(!RK.t0){ el('rkD').textContent='0:00'; el('rkG').innerHTML=''; } el('rkP').textContent=RK.tahan?'Geser ke kiri untuk batal':''; } frTombol(); }
 
   /* kirim: tampil dulu di layar, lalu diunggah satu per satu menurut urutan */
-  function frKirim(d){ var x={k:cid(),w:wib().replace('T',' '),u:SAYA.username,t:d.isi||'',f:!!d.foto,s:d.suara?d.detik+':'+d.gelombang:'',b:d.balas||0,d:d}; d.cid=x.k; if(d.foto) frB[x.k]=d.foto; if(d.suara) frB[x.k]=frBlob(d.suara); frTanda=0; frAntre.push(x); frGerak=Date.now(); frUnggah(x); if(el('frL')) frIsi(true); }
-  function frUnggah(x){ x.gagal=''; frRantai=frRantai.then(function(){ return srv('forumKirim',x.d); }).then(function(r){ x.jadi=r.id; if(frB[x.k]) frB[r.id]=frB[x.k]; return frAmbil().catch(function(){}); },function(er){ x.gagal=er.message||'gagal'; bunyi('salah'); toast('Pesan belum terkirim: '+x.gagal); if(el('frL')) frIsi(); }); }
+  function frKirim(d){ var x={k:cid(),w:wib().replace('T',' '),u:SAYA.username,t:d.isi||'',f:!!d.foto,s:d.suara?d.detik+':'+d.gelombang:'',b:d.balas||0,d:d}; d.cid=x.k; d.cepat=1; if(d.foto) frB[x.k]=d.foto; if(d.suara) frB[x.k]=frBlob(d.suara); frTanda=0; frAntre.push(x); frGerak=Date.now(); frUnggah(x); if(el('frL')) frIsi(true); }
+  function frUnggah(x){ x.gagal=''; frRantai=frRantai.then(function(){ return srv('forumKirim',x.d); }).then(function(r){ x.jadi=r.id; if(frB[x.k]) frB[r.id]=frB[x.k]; frAntre=frAntre.filter(function(y){ return !y.jadi||y.jadi>FR.n; }); if(el('frL')) frIsi(); if(r.tunda) srv('forumKabari',r.id).catch(function(){}); frAmbil().catch(function(){}); },function(er){ x.gagal=er.message||'gagal'; bunyi('salah'); toast('Pesan belum terkirim: '+x.gagal); if(el('frL')) frIsi(); }); }
   function frTombol(){ if(!el('frT')) return; var ada=!!el('frIs').value.trim()||!!frFoto||!!RK&&!RK.tahan; el('frKr').hidden=!ada; el('frMk').hidden=ada; }
   /* ketik @ : pilih orang atau Semua */
   function frTgCari(){ var t=el('frIs'), m=/(^|[^\w@])@([^@\n]{0,30})$/.exec(t.value.slice(0,t.selectionStart)), q=m?m[2].toLowerCase():'', awal=function(s){ s=String(s).toLowerCase(); return s.indexOf(q)===0||(q&&s.split(/\s+/).some(function(k){ return k.indexOf(q)===0; })); };
