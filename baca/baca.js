@@ -2,8 +2,9 @@
    Model: PaddleOCR PP-OCRv4 (Apache-2.0), mesin: onnxruntime-web 1.17.3 (MIT). Barcodenya sendiri tidak dibaca. */
 importScripts('ort.wasm.min.js');
 ort.env.wasm.numThreads=1; ort.env.wasm.wasmPaths=new URL('.',location.href).href;
-var KC={"0":26,"1":93,"2":25,"3":94,"4":632,"5":631,"6":933,"7":29,"8":27,"9":1109,"A":1221,"B":3588,"C":4244,"D":1220,"E":4381,"F":1219,"G":5128,"H":425,"I":3587,"J":2697,"K":5193,"L":3506,"M":3639,"N":3589,"O":4741,"P":1310,"Q":4731,"R":5127,"S":1217,"T":1381,"U":4497,"V":5405,"W":5033,"X":5200,"Y":1218,"Z":4136,".":466,",":34}, HURUF=Object.keys(KC), IDX=HURUF.map(function(c){return KC[c];}), siap=null;
-function muat(){ return siap||(siap=Promise.all(['cari.onnx','baca.onnx'].map(function(f){ return fetch(f).then(function(r){ if(!r.ok) throw new Error('unduh'); return r.arrayBuffer(); }).then(function(b){ return ort.InferenceSession.create(b,{executionProviders:['wasm'],graphOptimizationLevel:'all'}); }); })).catch(function(x){ siap=null; throw x; })); }
+/* model baca2 hanya menyimpan huruf ini (urutan 1..38) + huruf mirip sebagai pesaing; dibuat tools/kecilkan-model.py */
+var HURUF='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ.,'.split(''), IDX=HURUF.map(function(c,i){ return i+1; }), siap=null;
+function muat(){ return siap||(siap=Promise.all(['cari2.onnx','baca2.onnx'].map(function(f){ return fetch(f).then(function(r){ if(!r.ok) throw new Error('unduh'); return r.arrayBuffer(); }).then(function(b){ return ort.InferenceSession.create(b,{executionProviders:['wasm'],graphOptimizationLevel:'all'}); }); })).catch(function(x){ siap=null; throw x; })); }
 /* ambil satu titik warna (bilinear) dari foto g ke t[o..], sudah dinormalkan */
 function titik(g,x,y,t,o,L,m,s){ var W=g.width,H=g.height,d=g.data; x=x<0?0:x>W-1.001?W-1.001:x; y=y<0?0:y>H-1.001?H-1.001:y; var x0=x|0,y0=y|0,a=x-x0,b=y-y0,i=(y0*W+x0)*4,j=i+(x0<W-1?4:0),k=i+(y0<H-1?W*4:0),l=k+(j-i); for(var c=0;c<3;c++){ var q=2-c; /* BGR */ t[o+c*L]=((d[i+q]*(1-a)+d[j+q]*a)*(1-b)+(d[k+q]*(1-a)+d[l+q]*a)*b)/255*s[c]-m[c]; } }
 var M1=[.485/.229,.456/.224,.406/.225],S1=[1/.229,1/.224,1/.225],M2=[1,1,1],S2=[2,2,2];
