@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-app="sun-7.7">
+<html lang="id" data-app="sun-7.8">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -652,6 +652,9 @@ body.halDash #dash{display:block}
 #dash select,#dash .dsBtn{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--txt);font:700 14px var(--mono);cursor:pointer}
 #dash .dsBtn.u{background:#1565c0;border-color:#1565c0;color:#fff}
 #dash .dsBtn:disabled{opacity:.6;cursor:wait}
+#dash .ldA{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}#dash .ldA>div{display:grid;gap:3px;align-content:start;padding:13px 15px;border-radius:16px;background:var(--tint)}#dash .ldA .u{grid-column:1/-1}
+#dash .ldA small,#dash .ldA span{font:600 13px/1.45 var(--mono);color:var(--muted)}#dash .ldA b{font:800 22px/1.2 var(--mono);color:var(--txt)}#dash .ldA .u b{font-size:30px}
+#dash .ldD summary{display:flex;align-items:center;min-height:46px;font:700 14px var(--mono);color:var(--utama);cursor:pointer}#dash .ldD+.cat{margin:10px 0 0}
 #dash .dsDua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 #dash .cb{position:relative;height:250px}
 #dash .kt{display:block;grid-column:1/-1;margin-top:8px;font-size:13px;color:var(--muted)}
@@ -676,7 +679,7 @@ body.halDash #dash{display:block}
 <div id="dash" role="tabpanel" aria-label="Dashboard produksi"><div class="panel dsPesan">Memuat dashboard…</div></div>
 <script>
 (function(){
-  var D=null, pilih='', grafik=[], sibuk=false, BL=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  var D=null, LD=null, ldSalah='', pilih='', grafik=[], sibuk=false, BL=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
   function el(i){ return document.getElementById(i); }
   function e(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
   function n(x,d){ return (Number(x)||0).toLocaleString('id-ID',{maximumFractionDigits:d||0}); }
@@ -717,7 +720,7 @@ body.halDash #dash{display:block}
       kartu('i-ulang','','Total ritase',n(H.rit,1),'rit',banding)+
       kartu('i-batang','hijau','Tonase',n(H.ton,2),'ton',H.rit?'timbangan bongkar di DO, rata-rata '+n(H.ton/H.rit,1)+' ton per rit':'dari timbangan bongkar di DO')+
       kartu('i-truk','','Unit yang jalan',H.jalan,'/ '+H.unit.length+' unit',H.jalan?'rata-rata '+n(H.rit/H.jalan,1)+' rit per unit':'')+
-      kartu('i-rute','kuning','KM muatan',n(H.km),'km','rit × jarak rute, sekali jalan')+'</div>'+(window.sunTarget?window.sunTarget(b,D.bulan):'')+
+      kartu('i-rute','kuning','KM muatan',n(H.km),'km','rit × jarak rute, sekali jalan')+'</div>'+(window.sunTarget?window.sunTarget(b,D.bulan):'')+'<div class="panel" id="dsLd"></div>'+
       '<div class="dsAlat"><h2>Produksi '+e(b.label)+'</h2><div class="r"><select id="dsBulan" aria-label="Pilih bulan">'+D.bulan.slice().reverse().map(function(x){ return '<option value="'+x.key+'"'+(x===b?' selected':'')+'>'+e(x.label)+'</option>'; }).join('')+'</select>'+
       '<button type="button" class="dsBtn" id="dsSegar">Perbarui</button><button type="button" class="dsBtn u" id="dsPdf">Export</button></div></div>'+
       '<p class="cat">'+(H.akhir?'Rit terakhir tercatat <b>'+tgl(H.akhir)+'</b>. ':'Belum ada rit tercatat bulan ini. ')+'Rit dihitung begitu DO-nya diinput'+(D.tunggu?', <b>'+n(D.tunggu)+' trip masih menunggu DO</b>':'')+'. Diperbarui '+e(D.updated)+'.'+
@@ -739,8 +742,27 @@ body.halDash #dash{display:block}
     el('dsBulan').onchange=function(){ pilih=this.value; gambar(); };
     el('dsSegar').onclick=function(){ this.disabled=true; this.textContent='Memuat…'; ambil(true); };
     el('dsPdf').onclick=function(){ window.sunEksporDash({D:D,bln:H.b.key}); };
-    grafikkan(H,tgl);
+    grafikkan(H,tgl); gambarLd();
   }
+  /* loading per hari dari data grup yang disalin ke Dashboard WHL tiap pagi. Terpisah dari ritase di atas, tidak masuk gaji, KM, atau laba */
+  function gambarLd(){
+    var w=el('dsLd'); if(!w) return; var J='<h3><span class="ik i-truk hijau"></span>Loading per hari</h3>';
+    if(!LD){ w.innerHTML=J+'<p class="cat">'+(ldSalah?'Data loading belum bisa dibaca: '+e(ldSalah):'Memuat data loading…')+'</p>'; return; }
+    var b=LD.bulan.filter(function(x){return x.key===pilih;})[0], bl=BL[Number(pilih.slice(5))-1], tgl=function(t){ return t+' '+bl; };
+    if(!b){ w.innerHTML=J+'<p class="cat">Belum ada data loading bulan ini di Dashboard WHL.</p>'; return; }
+    var hr=[], i, rt=[]; for(i=0;i<b.jmlHari;i++) hr.push(b.unit.reduce(function(s,u){return s+u.hari[i];},0));
+    b.unit.forEach(function(u){ Object.keys(u.rute).forEach(function(r){ if(rt.indexOf(r)<0) rt.push(r); }); });
+    var akhir=0; hr.forEach(function(x,j){ if(x) akhir=j+1; }); var tot=jml(hr), isi=hr.filter(Boolean).length, no=function(u){ return u.nama.replace(/^(SUN|WHL)[ -]*/i,''); };
+    var rinci=function(t){ return b.unit.filter(function(u){return u.hari[t-1];}).map(function(u){ return no(u)+': '+n(u.hari[t-1],1)+' rit'; }).join(', '); };
+    if(!akhir){ w.innerHTML=J+'<p class="cat">Belum ada loading tercatat di bulan ini.</p>'; return; }
+    var bk=!!w.querySelector('details[open]'), kal='<tr><th>Unit</th>'; for(i=1;i<=akhir;i++) kal+='<th>'+i+'</th>'; kal+='<th>Rit</th></tr>';
+    w.innerHTML=J+'<div class="ldA"><div class="u"><small>Loading '+tgl(akhir)+'</small><b>'+n(hr[akhir-1],1)+' rit</b><span>'+e(rinci(akhir))+'</span></div><div><small>Total bulan ini</small><b>'+n(tot,1)+' rit</b><span>sampai '+tgl(akhir)+'</span></div><div><small>Rata-rata</small><b>'+n(tot/isi,1)+' rit</b><span>per hari muat ('+isi+' hari)</span></div></div>'+
+      GR.legenda(rt.map(function(r){return {n:rtN(r),c:GR.warna(r)};}))+GR.tombak(hr.map(function(x,j){ var ls=j+1>akhir, p=rt.map(function(r){ return {n:rtN(r),c:GR.warna(r),v:b.unit.reduce(function(s,u){return s+((u.rute[r]||[])[j]||0);},0)}; }); return {n:j+1,p:ls?null:p,t:ls?'':tgl(j+1)+': '+n(x,1)+' rit'+(x?' ('+rinci(j+1)+')':'')}; }),{ket:'Tekan panah untuk melihat unit yang muat hari itu.'})+
+      '<details class="ldD"'+(bk?' open':'')+'><summary>Rincian per unit</summary><div class="scroll"><table class="dsKal"><thead>'+kal+'</thead><tbody>'+b.unit.map(function(u){ return '<tr><td>'+e(u.nama)+'</td>'+u.hari.slice(0,akhir).map(function(x,j){ return x?'<td>'+Object.keys(u.rute).filter(function(r){return u.rute[r][j];}).map(function(r){ return '<b class="'+rtC(r)+'" title="'+e(rtN(r))+'">'+n(u.rute[r][j],1)+'</b>'; }).join('')+'</td>':'<td class="nol">·</td>'; }).join('')+'<td>'+n(jml(u.hari),1)+'</td></tr>'; }).join('')+'</tbody></table></div></details>'+
+      '<p class="cat">Dari data loading grup yang diisi admin ke Dashboard WHL tiap pagi. Hanya untuk dipantau, tidak dihitung ke gaji, KM, atau laba. Dibaca '+e(LD.updated)+'.'+(ldSalah?' <b>Pembaruan terakhir gagal.</b>':'')+'</p>';
+    /* langsung ke hari terakhir */ var ujung=function(){ w.querySelectorAll('*').forEach(function(x){ if(x.scrollWidth>x.clientWidth+4&&/auto|scroll/.test(getComputedStyle(x).overflowX)) x.scrollLeft=x.tagName==='DIV'&&x.querySelector('table')?x.scrollWidth:x.scrollWidth*akhir/b.jmlHari-x.clientWidth+24; }); }; ujung(); w.querySelector('details').ontoggle=function(){ if(this.open){ var d=this.querySelector('.scroll'); d.scrollLeft=d.scrollWidth; } };
+  }
+  function ambilLd(paksa){ google.script.run.withSuccessHandler(function(d){ LD=d; ldSalah=''; if(tampil()) gambarLd(); }).withFailureHandler(function(x){ ldSalah=x.message; if(tampil()) gambarLd(); }).getLoadingSun(!!paksa); }
   function grafikkan(H,tgl){
     var R=Object.keys(H.rute).filter(function(r){return H.rute[r]>0;}), leg=GR.legenda(R.map(function(r){return {n:rtN(r),c:GR.warna(r)};})), lewat=function(i){ return H.kini&&i+1>H.sd; };
     el('dsC1').innerHTML=leg+GR.tombak(H.hari.map(function(x,i){ var p=R.map(function(r){ return {n:rtN(r),c:GR.warna(r),v:H.unit.reduce(function(s,u){return s+((u.rute[r]||[])[i]||0);},0)}; }); return {n:i+1,p:lewat(i)?null:p,t:lewat(i)?'':tgl(i+1)+': '+n(x,1)+' rit'+(x?' ('+p.filter(function(y){return y.v;}).map(function(y){return y.n+' '+n(y.v,1);}).join(', ')+')':'')}; }),{ket:'Tekan panah untuk melihat rincian hari itu.'});
@@ -748,7 +770,7 @@ body.halDash #dash{display:block}
     el('dsC3').innerHTML=leg+GR.pangkat(H.urut.map(function(u){ return {n:u.nama.replace(/^(SUN|WHL)[ -]*/i,''),p:R.map(function(r){ return {n:rtN(r),c:GR.warna(r),v:jml(u.rute[r]||[])}; })}; }),{ket:'Satu tanda = 1 rit.'});
   }
   function ambil(paksa){
-    if(sibuk) return; sibuk=true;
+    if(sibuk) return; sibuk=true; ambilLd(paksa);
     google.script.run.withSuccessHandler(function(d){ sibuk=false; D=d; if(tampil()) gambar(); })
       .withFailureHandler(function(x){ sibuk=false; if(D){ if(tampil()) gambar(); if(typeof toast==='function') toast('Dashboard gagal diperbarui: '+x.message); return; }
         el('dash').innerHTML='<div class="panel dsPesan"><p>Dashboard gagal dimuat: '+e(x.message)+'</p><button type="button" class="dsBtn u" id="dsUlang">Coba lagi</button></div>'; el('dsUlang').onclick=function(){ el('dash').innerHTML='<div class="panel dsPesan">Memuat dashboard…</div>'; ambil(false); }; })
